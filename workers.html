@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Workers | Skill Connection</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #17243a;
+        }
+
+        header {
+            background: #123c69;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            font-size: 24px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 50px 20px;
+            background: #e5efff;
+        }
+
+        .hero h1 {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #64748b;
+        }
+
+        .notice {
+            max-width: 900px;
+            margin: 25px auto 0;
+            padding: 15px;
+            background: #fff4d6;
+            border-radius: 8px;
+            color: #795400;
+            text-align: center;
+        }
+
+        .worker-section {
+            padding: 45px 7%;
+        }
+
+        .worker-section h2 {
+            margin-bottom: 25px;
+        }
+
+        .worker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .worker-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #dce3ed;
+            text-align: center;
+        }
+
+        .avatar {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .worker-card h3 {
+            color: #174b83;
+            margin-bottom: 10px;
+        }
+
+        .worker-card p {
+            color: #64748b;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        .sample-tag {
+            display: inline-block;
+            background: #fff0d9;
+            color: #895400;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        .back-button {
+            display: block;
+            width: fit-content;
+            margin: 35px auto;
+            padding: 13px 25px;
+            background: #174b83;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        footer {
+            background: #123c69;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Skill Connection</h2>
+    <a href="index.html">Home</a>
+</header>
+
+<section class="hero">
+    <h1>Find Skilled Professionals</h1>
+    <p>Explore professionals for your home and business needs.</p>
+</section>
+
+<div class="notice">
+    These are sample profiles for demonstration only.
+    No workers are currently available for booking.
+</div>
+
+<section class="worker-section">
+
+    <h2>Explore Worker Categories</h2>
+
+    <div class="worker-grid">
+
+        <div class="worker-card">
+            <div class="avatar">⚡</div>
+            <h3>Electricians</h3>
+            <p>Electrical repairs and installations.</p>
+            <span class="sample-tag">Sample Category</span>
+        </div>
+
+        <div class="worker-card">
+            <div class="avatar">🔧</div>
+            <h3>Plumbers</h3>
+            <p>Water and plumbing services.</p>
+            <span class="sample-tag">Sample Category</span>
+        </div>
+
+        <div class="worker-card">
+            <div class="avatar">🪚</div>
+            <h3>Carpenters</h3>
+            <p>Furniture and woodwork.</p>
+            <span class="sample-tag">Sample Category</span>
+        </div>
+
+        <div class="worker-card">
+            <div class="avatar">🎨</div>
+            <h3>Painters</h3>
+            <p>Painting and renovation.</p>
+            <span class="sample-tag">Sample Category</span>
+        </div>
+
+        <div class="worker-card">
+            <div class="avatar">🏗️</div>
+            <h3>Construction Workers</h3>
+            <p>Building and construction work.</p>
+            <span class="sample-tag">Sample Category</span>
+        </div>
+
+    </div>
+
+    <a href="index.html" class="back-button">Back to Homepage</a>
+
+</section>
+
+<footer>
+    <p>Skill Connection | Connecting Skills with Opportunities</p>
+    <p>© 2026 Skill Connection</p>
+</footer>
+
+</body>
+</html>

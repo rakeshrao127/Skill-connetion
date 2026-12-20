@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worker Registration | Skill Connection</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f2f6fc;
+            color: #17243a;
+        }
+
+        header {
+            background: #123c69;
+            color: white;
+            padding: 22px 8%;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 45px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px #dce3ed;
+        }
+
+        h1 {
+            text-align: center;
+            color: #174b83;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #69778a;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            margin-top: 17px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd5e2;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #174b83;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0e345d;
+        }
+
+        .note {
+            text-align: center;
+            margin-top: 18px;
+            color: #69778a;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #69778a;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    Skill Connection
+</header>
+
+<div class="container">
+
+    <h1>Become a Service Partner</h1>
+
+    <p class="subtitle">
+        Join Skill Connection and grow your work opportunities.
+    </p>
+
+    <form id="workerForm">
+
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+
+        <label for="mobile">Mobile Number</label>
+        <input type="tel" id="mobile"
+               placeholder="Enter 10-digit mobile number"
+               pattern="[0-9]{10}" maxlength="10" required>
+
+        <label for="skill">Select Your Skill</label>
+        <select id="skill" required>
+            <option value="">Choose your profession</option>
+            <option>Electrician</option>
+            <option>Plumber</option>
+            <option>Carpenter</option>
+            <option>Painter</option>
+            <option>Construction Worker</option>
+            <option>Other</option>
+        </select>
+
+        <label for="location">Working Location</label>
+        <input type="text" id="location"
+               placeholder="Enter your area or city" required>
+
+        <label for="experience">Years of Experience</label>
+        <select id="experience" required>
+            <option value="">Select experience</option>
+            <option>Fresher</option>
+            <option>1–2 Years</option>
+            <option>3–5 Years</option>
+            <option>6–10 Years</option>
+            <option>Above 10 Years</option>
+        </select>
+
+        <button type="submit">Submit Application</button>
+
+    </form>
+
+    <p class="note">
+        Your application will be reviewed by Skill Connection.
+    </p>
+
+</div>
+
+<footer>
+    © 2026 Skill Connection
+</footer>
+
+<script>
+    document.getElementById("workerForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+        alert("Registration form completed! Database connection will be added soon.");
+        this.reset();
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,565 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Worker Profile | Skill Connection</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #17243a;
+}
+
+header {
+    background: #123c69;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.profile-section {
+    max-width: 700px;
+    margin: 35px auto;
+    padding: 30px 25px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px #dce3ed;
+    text-align: center;
+}
+
+.worker-photo {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #e5efff;
+    margin-bottom: 20px;
+}
+
+.photo-placeholder {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: #e5efff;
+    color: #174b83;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 60px;
+    font-weight: bold;
+    margin: 0 auto 20px;
+}
+
+h1 {
+    color: #174b83;
+    margin-bottom: 20px;
+}
+
+.detail {
+    padding: 13px;
+    margin: 10px 0;
+    background: #f5f7fb;
+    border-radius: 7px;
+    text-align: left;
+}
+
+.detail strong {
+    color: #174b83;
+}
+
+button, .back-button {
+    display: inline-block;
+    margin: 15px 5px 0;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 6px;
+    background: #174b83;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.back-button {
+    background: #e5efff;
+    color: #174b83;
+}
+
+.rating-summary {
+    background: #f5f7fb;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 30px;
+}
+
+.stars {
+    color: #f5a623;
+    font-size: 24px;
+    letter-spacing: 3px;
+}
+
+.review-card {
+    text-align: left;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    padding: 17px;
+    margin-top: 13px;
+}
+
+.review-card h3 {
+    color: #174b83;
+    margin-bottom: 8px;
+}
+
+.review-card p {
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+.review-date {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.review-form {
+    text-align: left;
+    margin-top: 30px;
+    padding: 20px;
+    background: #f5f7fb;
+    border-radius: 10px;
+}
+
+.review-form h2 {
+    margin-bottom: 12px;
+    color: #174b83;
+}
+
+.review-form label {
+    display: block;
+    margin-top: 14px;
+    font-weight: bold;
+}
+
+.review-form input,
+.review-form select,
+.review-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccd5e2;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.review-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#reviewMessage {
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    background: #123c69;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .profile-section {
+        margin: 20px 12px;
+        padding: 22px 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Skill Connection</h2>
+    <a href="index.html">Home</a>
+</header>
+
+<section class="profile-section" id="profile">
+    Loading worker profile...
+</section>
+
+<footer>
+    <p>Skill Connection | Connecting Skills with Opportunities</p>
+    <p>© 2026 Skill Connection</p>
+</footer>
+
+<script type="module">
+import { supabase } from './supabase.js';
+
+const profile = document.getElementById('profile');
+
+const params = new URLSearchParams(window.location.search);
+const workerId = params.get('id');
+
+let currentWorker = null;
+
+// GET WORKER PHOTO
+
+async function getPhotoUrl(photoPath) {
+    if (!photoPath) return null;
+
+    const { data, error } = await supabase.storage
+        .from('worker-photos')
+        .createSignedUrl(photoPath, 3600);
+
+    if (error) {
+        console.error('Photo error:', error);
+        return null;
+    }
+
+    return data.signedUrl;
+}
+
+// PLACEHOLDER PHOTO
+
+function createPlaceholder(name) {
+    const placeholder = document.createElement('div');
+    placeholder.className = 'photo-placeholder';
+    placeholder.textContent =
+        (name || 'W').charAt(0).toUpperCase();
+
+    return placeholder;
+}
+
+// LOAD WORKER PROFILE
+
+async function loadProfile() {
+    try {
+        if (!workerId) {
+            throw new Error('Worker ID is missing.');
+        }
+
+        const { data: worker, error } = await supabase
+            .from('workers')
+            .select('id, full_name, skill, location, experience, photo_url')
+            .eq('id', workerId)
+            .eq('status', 'approved')
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (!worker) {
+            profile.textContent = 'Worker profile not found.';
+            return;
+        }
+
+        currentWorker = worker;
+        profile.replaceChildren();
+
+        if (worker.photo_url) {
+            const photoUrl = await getPhotoUrl(worker.photo_url);
+
+            if (photoUrl) {
+                const photo = document.createElement('img');
+                photo.className = 'worker-photo';
+                photo.src = photoUrl;
+                photo.alt = worker.full_name + ' profile photo';
+
+                photo.onerror = () => {
+                    photo.replaceWith(createPlaceholder(worker.full_name));
+                };
+
+                profile.appendChild(photo);
+            }
+        }
+
+        if (!profile.querySelector('.worker-photo')) {
+            profile.appendChild(createPlaceholder(worker.full_name));
+        }
+
+        const heading = document.createElement('h1');
+        heading.textContent = worker.full_name;
+        profile.appendChild(heading);
+
+        const details = [
+            ['Skill', worker.skill],
+            ['Location', worker.location],
+            ['Experience', worker.experience]
+        ];
+
+        details.forEach(([label, value]) => {
+            const div = document.createElement('div');
+            div.className = 'detail';
+
+            const strong = document.createElement('strong');
+            strong.textContent = label + ': ';
+
+            div.append(
+                strong,
+                document.createTextNode(value || 'Not provided')
+            );
+
+            profile.appendChild(div);
+        });
+
+        const bookButton = document.createElement('button');
+        bookButton.textContent = 'Book Now';
+
+        bookButton.addEventListener('click', () => {
+            window.location.href =
+                'booking.html?worker=' +
+                encodeURIComponent(worker.full_name);
+        });
+
+        const backButton = document.createElement('a');
+        backButton.href = 'workers.html';
+        backButton.className = 'back-button';
+        backButton.textContent = 'Back to Workers';
+
+        profile.append(bookButton, backButton);
+
+        await loadReviews(worker.id);
+        createReviewForm(worker.id);
+
+    } catch (error) {
+        console.error(error);
+        profile.textContent =
+            'Unable to load worker profile. Please try again.';
+    }
+}
+
+// LOAD CUSTOMER REVIEWS
+
+async function loadReviews(id) {
+    const section = document.createElement('section');
+    section.className = 'rating-summary';
+
+    const heading = document.createElement('h2');
+    heading.textContent = 'Customer Ratings & Reviews';
+
+    const summary = document.createElement('div');
+    summary.textContent = 'Loading ratings...';
+
+    const reviewList = document.createElement('div');
+
+    section.append(heading, summary, reviewList);
+    profile.appendChild(section);
+
+    const { data, error } = await supabase
+        .from('reviews')
+        .select('customer_name, rating, review_text, created_at')
+        .eq('worker_id', id)
+        .order('created_at', { ascending: false });
+
+    if (error) {
+        summary.textContent = 'Unable to load reviews.';
+        console.error('Review loading error:', error);
+        return;
+    }
+
+    const reviews = data || [];
+
+    if (reviews.length === 0) {
+        summary.textContent = 'No reviews yet. Be the first to review!';
+        return;
+    }
+
+    const average =
+        reviews.reduce((total, review) => total + review.rating, 0)
+        / reviews.length;
+
+    summary.replaceChildren();
+
+    const averageText = document.createElement('h2');
+    averageText.textContent = average.toFixed(1) + ' / 5';
+
+    const averageStars = document.createElement('div');
+    averageStars.className = 'stars';
+    averageStars.textContent =
+        '★'.repeat(Math.round(average)) +
+        '☆'.repeat(5 - Math.round(average));
+
+    const count = document.createElement('p');
+    count.textContent = reviews.length +
+        (reviews.length === 1 ? ' customer review' : ' customer reviews');
+
+    summary.append(averageText, averageStars, count);
+
+    reviews.forEach(review => {
+        const card = document.createElement('div');
+        card.className = 'review-card';
+
+        const name = document.createElement('h3');
+        name.textContent = review.customer_name;
+
+        const stars = document.createElement('div');
+        stars.className = 'stars';
+        stars.textContent =
+            '★'.repeat(review.rating) +
+            '☆'.repeat(5 - review.rating);
+
+        const text = document.createElement('p');
+        text.textContent = review.review_text;
+
+        const date = document.createElement('p');
+        date.className = 'review-date';
+        date.textContent =
+            new Date(review.created_at).toLocaleDateString();
+
+        card.append(name, stars, text, date);
+        reviewList.appendChild(card);
+    });
+}
+
+// CUSTOMER REVIEW FORM
+
+function createReviewForm(id) {
+    const formSection = document.createElement('section');
+    formSection.className = 'review-form';
+
+    const heading = document.createElement('h2');
+    heading.textContent = 'Write a Review';
+
+    const description = document.createElement('p');
+    description.textContent =
+        'Only completed bookings can be reviewed. Enter your booking tracking code.';
+
+    const form = document.createElement('form');
+    form.id = 'customerReviewForm';
+
+    form.innerHTML = `
+        <label for="trackingCode">Booking Tracking Code</label>
+        <input
+            type="text"
+            id="trackingCode"
+            placeholder="Enter your booking tracking code"
+            required
+        >
+
+        <label for="rating">Your Rating</label>
+        <select id="rating" required>
+            <option value="">Select your rating</option>
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Very Good</option>
+            <option value="3">3 - Good</option>
+            <option value="2">2 - Average</option>
+            <option value="1">1 - Poor</option>
+        </select>
+
+        <label for="reviewText">Your Review</label>
+        <textarea
+            id="reviewText"
+            placeholder="Share your experience..."
+            minlength="3"
+            required
+        ></textarea>
+
+        <button type="submit" id="submitReview">
+            Submit Review
+        </button>
+
+        <p id="reviewMessage"></p>
+    `;
+
+    formSection.append(heading, description, form);
+    profile.appendChild(formSection);
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const trackingCode =
+            document.getElementById('trackingCode').value.trim();
+
+        const rating =
+            Number(document.getElementById('rating').value);
+
+        const reviewText =
+            document.getElementById('reviewText').value.trim();
+
+        const submitButton =
+            document.getElementById('submitReview');
+
+        const reviewMessage =
+            document.getElementById('reviewMessage');
+
+        submitButton.disabled = true;
+        reviewMessage.textContent = 'Submitting review...';
+
+        try {
+            const { error } = await supabase.rpc(
+                'submit_worker_review',
+                {
+                    p_tracking_code: trackingCode,
+                    p_worker_id: id,
+                    p_customer_name: '',
+                    p_rating: rating,
+                    p_review_text: reviewText
+                }
+            );
+
+            if (error) {
+                throw error;
+            }
+
+            reviewMessage.textContent =
+                'Your review was submitted successfully!';
+
+            form.reset();
+
+            await refreshReviews(id);
+
+        } catch (error) {
+            console.error('Review submission error:', error);
+
+            reviewMessage.textContent =
+                'Review failed: ' + error.message;
+
+        } finally {
+            submitButton.disabled = false;
+        }
+    });
+}
+
+// REFRESH REVIEWS AFTER SUBMISSION
+
+async function refreshReviews(id) {
+    const oldSection = profile.querySelector('.rating-summary');
+
+    if (oldSection) {
+        oldSection.remove();
+    }
+
+    await loadReviews(id);
+}
+
+loadProfile();
+
+</script>
+</body>
+</html>

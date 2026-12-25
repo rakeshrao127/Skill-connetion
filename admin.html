@@ -2,138 +2,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | Skill Connection</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Skill Connection</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-        body {
-            background: #f3f6fb;
-            color: #17243a;
-        }
+body {
+    background: #f3f6fb;
+    color: #17243a;
+}
 
-        header {
-            background: #123c69;
-            color: white;
-            padding: 22px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+header {
+    background: #123c69;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-        header h2 {
-            font-size: 23px;
-        }
+header a {
+    color: white;
+    text-decoration: none;
+}
 
-        header a {
-            color: white;
-            text-decoration: none;
-        }
+.container {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 20px;
+}
 
-        .welcome {
-            padding: 35px 7% 20px;
-        }
+.section, .stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px #dce3ed;
+}
 
-        .welcome h1 {
-            margin-bottom: 10px;
-        }
+input {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 15px 0;
+    border: 1px solid #ccd5e2;
+    border-radius: 6px;
+}
 
-        .welcome p {
-            color: #64748b;
-        }
+button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #174b83;
+    color: white;
+    margin: 5px;
+}
 
-        .dashboard {
-            padding: 20px 7% 50px;
-        }
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
 
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-            gap: 20px;
-            margin-bottom: 35px;
-        }
+.reject {
+    background: #b42318;
+}
 
-        .stat-card {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px #dce3ed;
-        }
+.complete {
+    background: #16834a;
+}
 
-        .stat-card h3 {
-            color: #64748b;
-            font-size: 15px;
-            margin-bottom: 15px;
-        }
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
 
-        .stat-card h1 {
-            color: #174b83;
-            font-size: 32px;
-        }
+.stat-card h1 {
+    color: #174b83;
+    margin-top: 12px;
+}
 
-        .section {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            margin-bottom: 25px;
-            box-shadow: 0 3px 12px #dce3ed;
-        }
+.worker-card {
+    border: 1px solid #dce3ed;
+    padding: 18px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
 
-        .section h2 {
-            margin-bottom: 15px;
-        }
+.worker-card p {
+    margin: 9px 0;
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
 
-        .section p {
-            color: #64748b;
-            line-height: 1.6;
-        }
+.worker-photo {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-top: 12px;
+    border: 1px solid #dce3ed;
+}
 
-        .status {
-            display: inline-block;
-            background: #fff1d6;
-            color: #805500;
-            padding: 7px 12px;
-            border-radius: 5px;
-            font-size: 13px;
-            margin-top: 12px;
-        }
+.photo-preview {
+    display: block;
+    max-width: 150px;
+    max-height: 150px;
+    object-fit: cover;
+    margin: 10px 0;
+    border-radius: 8px;
+}
 
-        .links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 18px;
-        }
+.photo-status {
+    color: #174b83;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
 
-        .links a {
-            background: #174b83;
-            color: white;
-            text-decoration: none;
-            padding: 12px 18px;
-            border-radius: 6px;
-        }
+#message {
+    margin: 15px 0;
+    color: #174b83;
+}
 
-        footer {
-            background: #123c69;
-            color: white;
-            text-align: center;
-            padding: 22px;
-        }
+.hidden {
+    display: none;
+}
 
-        @media(max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 12px;
-            }
-        }
-    </style>
+h2 {
+    margin-bottom: 15px;
+}
+
+footer {
+    background: #123c69;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .container {
+        padding: 12px;
+    }
+
+    .section {
+        padding: 17px;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -143,72 +172,601 @@
     <a href="index.html">Visit Website</a>
 </header>
 
-<section class="welcome">
-    <h1>Welcome, Administrator!</h1>
-    <p>Manage your Skill Connection platform from here.</p>
-</section>
+<div class="container">
 
-<section class="dashboard">
+    <section class="section" id="loginSection">
+        <h2>Administrator Login</h2>
 
-    <div class="stats">
+        <form id="loginForm">
+            <input type="email" id="email"
+                placeholder="Admin email" required>
 
-        <div class="stat-card">
-            <h3>Registered Workers</h3>
-            <h1>0</h1>
+            <input type="password" id="password"
+                placeholder="Admin password" required>
+
+            <button type="submit" id="loginButton">Login</button>
+        </form>
+
+        <p id="message"></p>
+    </section>
+
+    <section id="dashboard" class="hidden">
+
+        <h1>Welcome, Administrator!</h1>
+        <p id="adminEmail"></p>
+
+        <button id="logoutButton">Logout</button>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total Workers</h3>
+                <h1 id="totalWorkers">0</h1>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending Applications</h3>
+                <h1 id="pendingWorkers">0</h1>
+            </div>
+
+            <div class="stat-card">
+                <h3>Approved Workers</h3>
+                <h1 id="approvedWorkers">0</h1>
+            </div>
         </div>
 
-        <div class="stat-card">
-            <h3>Registered Customers</h3>
-            <h1>0</h1>
-        </div>
+        <section class="section">
+            <h2>Booking Requests</h2>
+            <div id="bookingRequests">Loading bookings...</div>
+        </section>
 
-        <div class="stat-card">
-            <h3>Pending Applications</h3>
-            <h1>0</h1>
-        </div>
+        <section class="section">
+            <h2>Worker Applications</h2>
+            <div id="applications">Loading applications...</div>
+        </section>
 
-        <div class="stat-card">
-            <h3>Total Bookings</h3>
-            <h1>0</h1>
-        </div>
+    </section>
 
-    </div>
-
-    <div class="section">
-        <h2>Worker Applications</h2>
-        <p>Review and manage people who apply to become service partners.</p>
-        <span class="status">Database connection pending</span>
-    </div>
-
-    <div class="section">
-        <h2>Customer Management</h2>
-        <p>View and manage customer accounts after database integration.</p>
-        <span class="status">Database connection pending</span>
-    </div>
-
-    <div class="section">
-        <h2>Booking Management</h2>
-        <p>Monitor service requests and booking activity.</p>
-        <span class="status">Coming soon</span>
-    </div>
-
-    <div class="section">
-        <h2>Quick Navigation</h2>
-
-        <div class="links">
-            <a href="index.html">Homepage</a>
-            <a href="workers.html">Worker Categories</a>
-            <a href="worker-register.html">Worker Registration</a>
-            <a href="customer-register.html">Customer Registration</a>
-        </div>
-    </div>
-
-</section>
+</div>
 
 <footer>
-    <p>Skill Connection Admin Dashboard</p>
-    <p>© 2026 Skill Connection</p>
+    Skill Connection Admin Dashboard | © 2026
 </footer>
+
+<script type="module">
+import { supabase } from './supabase.js';
+
+const loginSection = document.getElementById('loginSection');
+const dashboard = document.getElementById('dashboard');
+const message = document.getElementById('message');
+const applications = document.getElementById('applications');
+const bookingRequests = document.getElementById('bookingRequests');
+
+
+// CHECK ADMIN LOGIN
+
+async function checkAdmin() {
+    const { data: { user }, error } =
+        await supabase.auth.getUser();
+
+    if (error || !user) {
+        showLogin();
+        return;
+    }
+
+    const { data, error: adminError } = await supabase
+        .from('admin_users')
+        .select('user_id')
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+    if (adminError || !data) {
+        await supabase.auth.signOut();
+        showLogin();
+        message.textContent = 'Access denied. Admin account required.';
+        return;
+    }
+
+    loginSection.classList.add('hidden');
+    dashboard.classList.remove('hidden');
+
+    document.getElementById('adminEmail').textContent =
+        'Logged in as: ' + user.email;
+
+    await loadApplications();
+    await loadBookings();
+}
+
+function showLogin() {
+    dashboard.classList.add('hidden');
+    loginSection.classList.remove('hidden');
+}
+
+
+// LOGIN
+
+document.getElementById('loginForm')
+.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const button = document.getElementById('loginButton');
+    button.disabled = true;
+    message.textContent = 'Logging in...';
+
+    const { error } = await supabase.auth.signInWithPassword({
+        email: document.getElementById('email').value.trim(),
+        password: document.getElementById('password').value
+    });
+
+    button.disabled = false;
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    message.textContent = '';
+    await checkAdmin();
+});
+
+
+// GET PHOTO URL FROM PRIVATE STORAGE
+
+async function getWorkerPhotoUrl(photoPath) {
+    if (!photoPath) return null;
+
+    if (photoPath.startsWith('http://') ||
+        photoPath.startsWith('https://')) {
+        return photoPath;
+    }
+
+    const { data, error } = await supabase.storage
+        .from('worker-photos')
+        .createSignedUrl(photoPath, 3600);
+
+    if (error) {
+        console.error('Photo viewing error:', error);
+        return null;
+    }
+
+    return data.signedUrl;
+}
+
+
+// LOAD WORKER APPLICATIONS
+
+async function loadApplications() {
+    applications.textContent = 'Loading applications...';
+
+    const { data, error } = await supabase
+        .from('workers')
+        .select('id, full_name, mobile, skill, location, experience, status, photo_url')
+        .order('created_at', { ascending: false });
+
+    if (error) {
+        applications.textContent = 'Error: ' + error.message;
+        return;
+    }
+
+    const workers = data || [];
+
+    document.getElementById('totalWorkers').textContent =
+        workers.length;
+
+    document.getElementById('pendingWorkers').textContent =
+        workers.filter(w => w.status === 'pending').length;
+
+    document.getElementById('approvedWorkers').textContent =
+        workers.filter(w => w.status === 'approved').length;
+
+    applications.replaceChildren();
+
+    if (workers.length === 0) {
+        applications.textContent = 'No worker applications yet.';
+        return;
+    }
+
+    for (const worker of workers) {
+
+        const card = document.createElement('div');
+        card.className = 'worker-card';
+
+        const heading = document.createElement('h3');
+        heading.textContent = worker.full_name;
+
+        const details = document.createElement('p');
+        details.textContent =
+            'Skill: ' + worker.skill +
+            ' | Mobile: ' + worker.mobile +
+            ' | Location: ' + worker.location +
+            ' | Experience: ' + worker.experience +
+            ' | Status: ' + worker.status;
+
+        card.append(heading, details);
+
+        if (worker.status === 'approved') {
+
+            const photoHeading = document.createElement('h4');
+            photoHeading.textContent = 'Worker Profile Photo';
+            photoHeading.style.marginTop = '15px';
+
+            card.appendChild(photoHeading);
+
+            if (worker.photo_url) {
+
+                const photo = document.createElement('img');
+                photo.alt = 'Worker profile photo';
+                photo.className = 'worker-photo';
+
+                const photoUrl =
+                    await getWorkerPhotoUrl(worker.photo_url);
+
+                if (photoUrl) {
+                    photo.src = photoUrl;
+                    card.appendChild(photo);
+                } else {
+                    const photoError = document.createElement('p');
+                    photoError.textContent =
+                        'Saved photo could not be displayed. You can upload another photo.';
+                    card.appendChild(photoError);
+                }
+            }
+
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = 'image/jpeg,image/png,image/webp';
+
+            const preview = document.createElement('img');
+            preview.className = 'photo-preview hidden';
+            preview.alt = 'Selected photo preview';
+
+            const status = document.createElement('p');
+            status.className = 'photo-status';
+
+            const uploadButton = document.createElement('button');
+
+            uploadButton.textContent =
+                worker.photo_url ? 'Replace Photo' : 'Upload Photo';
+
+            fileInput.addEventListener('change', () => {
+
+                const file = fileInput.files[0];
+
+                if (!file) {
+                    preview.classList.add('hidden');
+                    return;
+                }
+
+                if (!['image/jpeg', 'image/png', 'image/webp']
+                    .includes(file.type)) {
+
+                    alert('Please select a JPG, PNG or WebP image.');
+                    fileInput.value = '';
+                    preview.classList.add('hidden');
+                    return;
+                }
+
+                if (file.size > 2 * 1024 * 1024) {
+
+                    alert('Photo must be smaller than 2 MB.');
+                    fileInput.value = '';
+                    preview.classList.add('hidden');
+                    return;
+                }
+
+                if (preview.dataset.objectUrl) {
+                    URL.revokeObjectURL(preview.dataset.objectUrl);
+                }
+
+                const objectUrl = URL.createObjectURL(file);
+                preview.dataset.objectUrl = objectUrl;
+                preview.src = objectUrl;
+                preview.classList.remove('hidden');
+            });
+
+            uploadButton.addEventListener('click', async () => {
+
+                const file = fileInput.files[0];
+
+                if (!file) {
+                    alert('Please select a photo first.');
+                    return;
+                }
+
+                uploadButton.disabled = true;
+                status.textContent = 'Uploading photo...';
+
+                let uploadedPath = null;
+
+                try {
+
+                    const extension =
+                        file.type === 'image/png' ? 'png' :
+                        file.type === 'image/webp' ? 'webp' : 'jpg';
+
+                    const filePath =
+                        worker.id + '/' +
+                        crypto.randomUUID() + '.' + extension;
+
+                    const { error: uploadError } = await supabase.storage
+                        .from('worker-photos')
+                        .upload(filePath, file, {
+                            contentType: file.type,
+                            upsert: false
+                        });
+
+                    if (uploadError) {
+                        throw uploadError;
+                    }
+
+                    uploadedPath = filePath;
+
+                    const { data: updatedWorker, error: updateError } =
+                        await supabase
+                            .from('workers')
+                            .update({ photo_url: filePath })
+                            .eq('id', worker.id)
+                            .select('id')
+                            .maybeSingle();
+
+                    if (updateError) {
+                        throw updateError;
+                    }
+
+                    if (!updatedWorker) {
+                        throw new Error(
+                            'Photo uploaded, but the worker record was not updated. Check worker table permissions.'
+                        );
+                    }
+
+                    status.textContent =
+                        'Photo uploaded and saved successfully!';
+
+                    alert('Worker photo saved successfully!');
+
+                    await loadApplications();
+
+                } catch (error) {
+
+                    console.error('Photo upload error:', error);
+
+                    status.textContent =
+                        'Upload failed: ' + error.message;
+
+                    if (uploadedPath) {
+                        const { error: cleanupError } =
+                            await supabase.storage
+                                .from('worker-photos')
+                                .remove([uploadedPath]);
+
+                        if (cleanupError) {
+                            console.error(
+                                'Could not clean up uploaded file:',
+                                cleanupError
+                            );
+                        }
+                    }
+
+                    uploadButton.disabled = false;
+                }
+            });
+
+            card.append(
+                fileInput,
+                preview,
+                uploadButton,
+                status
+            );
+        }
+
+        if (worker.status === 'pending') {
+
+            const approve = document.createElement('button');
+            approve.textContent = 'Approve';
+
+            approve.addEventListener('click', () =>
+                updateWorkerStatus(worker.id, 'approved', approve)
+            );
+
+            const reject = document.createElement('button');
+            reject.textContent = 'Reject';
+            reject.className = 'reject';
+
+            reject.addEventListener('click', () =>
+                updateWorkerStatus(worker.id, 'rejected', reject)
+            );
+
+            card.append(approve, reject);
+        }
+
+        applications.appendChild(card);
+    }
+}
+
+
+// UPDATE WORKER STATUS
+
+async function updateWorkerStatus(id, status, button) {
+
+    button.disabled = true;
+
+    const { data, error } = await supabase
+        .from('workers')
+        .update({ status })
+        .eq('id', id)
+        .select('id')
+        .maybeSingle();
+
+    if (error || !data) {
+
+        alert(
+            'Update failed: ' +
+            (error?.message || 'No record updated.')
+        );
+
+        button.disabled = false;
+        return;
+    }
+
+    alert('Worker status updated to ' + status + '!');
+
+    await loadApplications();
+}
+
+
+// LOAD CUSTOMER BOOKINGS
+
+async function loadBookings() {
+
+    bookingRequests.textContent = 'Loading bookings...';
+
+    const { data, error } = await supabase
+        .from('bookings')
+        .select('id, worker_name, customer_name, mobile, location, description, status, created_at')
+        .order('created_at', { ascending: false });
+
+    if (error) {
+        bookingRequests.textContent = 'Error: ' + error.message;
+        return;
+    }
+
+    bookingRequests.replaceChildren();
+
+    if (!data || data.length === 0) {
+        bookingRequests.textContent = 'No booking requests yet.';
+        return;
+    }
+
+    data.forEach(booking => {
+
+        const card = document.createElement('div');
+        card.className = 'worker-card';
+
+        const heading = document.createElement('h3');
+        heading.textContent = 'Booking #' + booking.id;
+
+        const details = document.createElement('p');
+
+        details.textContent =
+            'Customer: ' + booking.customer_name +
+            ' | Worker: ' + booking.worker_name +
+            ' | Mobile: ' + booking.mobile +
+            ' | Location: ' + booking.location +
+            ' | Work: ' + booking.description +
+            ' | Status: ' + booking.status;
+
+        card.append(heading, details);
+
+        if (booking.status === 'pending') {
+
+            const approve = document.createElement('button');
+            approve.textContent = 'Approve';
+
+            approve.addEventListener('click', () =>
+                updateBookingStatus(booking.id, 'approved', approve)
+            );
+
+            const reject = document.createElement('button');
+            reject.textContent = 'Reject';
+            reject.className = 'reject';
+
+            reject.addEventListener('click', () =>
+                updateBookingStatus(booking.id, 'rejected', reject)
+            );
+
+            card.append(approve, reject);
+        }
+
+        // MARK APPROVED BOOKING AS COMPLETED
+
+        if (booking.status === 'approved') {
+
+            const complete = document.createElement('button');
+            complete.textContent = 'Mark as Completed';
+            complete.className = 'complete';
+
+            complete.addEventListener('click', () => {
+                const confirmed = confirm(
+                    'Confirm that this booking has been completed?'
+                );
+
+                if (confirmed) {
+                    updateBookingStatus(
+                        booking.id,
+                        'completed',
+                        complete
+                    );
+                }
+            });
+
+            card.appendChild(complete);
+        }
+
+        if (booking.status === 'completed') {
+            const completedLabel = document.createElement('p');
+            completedLabel.textContent =
+                '✓ Work completed — customer can now submit a review.';
+            completedLabel.style.color = '#16834a';
+            completedLabel.style.fontWeight = 'bold';
+            card.appendChild(completedLabel);
+        }
+
+        bookingRequests.appendChild(card);
+    });
+}
+
+
+// UPDATE BOOKING STATUS
+
+async function updateBookingStatus(id, status, button) {
+
+    button.disabled = true;
+
+    const { data, error } = await supabase
+        .from('bookings')
+        .update({ status })
+        .eq('id', id)
+        .select('id')
+        .maybeSingle();
+
+    if (error || !data) {
+
+        alert(
+            'Booking update failed: ' +
+            (error?.message || 'No record updated.')
+        );
+
+        button.disabled = false;
+        return;
+    }
+
+    alert('Booking ' + status + ' successfully!');
+
+    await loadBookings();
+}
+
+
+// LOGOUT
+
+document.getElementById('logoutButton')
+.addEventListener('click', async () => {
+
+    await supabase.auth.signOut();
+
+    showLogin();
+
+    message.textContent = 'You have logged out.';
+});
+
+supabase.auth.onAuthStateChange((event) => {
+
+    if (event === 'SIGNED_OUT') {
+        showLogin();
+    }
+});
+
+checkAdmin();
+
+</script>
 
 </body>
 </html>

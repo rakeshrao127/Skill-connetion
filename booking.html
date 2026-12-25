@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Worker | Skill Connection</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #17243a;
+    min-height: 100vh;
+    padding: 35px 15px;
+}
+
+.container {
+    max-width: 480px;
+    margin: 20px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #15274412;
+}
+
+.top-label {
+    text-align: center;
+    color: #1769aa;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-top: 17px;
+    margin-bottom: 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8e0eb;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background: #fff;
+}
+
+input:focus, textarea:focus {
+    border-color: #1769aa;
+    box-shadow: 0 0 0 3px #1769aa15;
+}
+
+input[readonly] {
+    background: #f0f5fa;
+    color: #1769aa;
+    font-weight: bold;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    background: #1769aa;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #10558e;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#trackingResult {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: #eaf7ef;
+    border: 1px solid #b8e5c8;
+    border-radius: 10px;
+}
+
+#trackingResult h3 {
+    color: #18743a;
+    margin-bottom: 10px;
+}
+
+#trackingCode {
+    margin-top: 10px;
+    padding: 13px;
+    background: white;
+    border: 1px dashed #218838;
+    border-radius: 7px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    color: #17243a;
+    user-select: all;
+}
+
+#copyButton {
+    background: #218838;
+    margin-top: 12px;
+}
+
+#copyButton:hover {
+    background: #176b2c;
+}
+
+.track-link {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #1769aa;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.track-link:hover {
+    text-decoration: underline;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    color: #1769aa;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .container {
+        padding: 23px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-label">SKILL CONNECTION</div>
+
+    <h2>Book a Professional</h2>
+
+    <p class="subtitle">
+        Fill in your details and describe the work you need.
+        We'll help connect you with your selected professional.
+    </p>
+
+    <form id="bookingForm">
+
+        <label for="workerName">Selected Worker</label>
+        <input type="text" id="workerName" readonly required>
+
+        <label for="customerName">Your Name</label>
+        <input type="text" id="customerName"
+               maxlength="100" required>
+
+        <label for="mobile">Mobile Number</label>
+        <input type="tel" id="mobile"
+               inputmode="numeric"
+               pattern="[6-9][0-9]{9}"
+               maxlength="10"
+               placeholder="Enter 10-digit mobile number"
+               required>
+
+        <label for="location">Your Location</label>
+        <input type="text" id="location"
+               maxlength="200"
+               placeholder="Enter your area or address"
+               required>
+
+        <label for="description">Describe Your Work</label>
+        <textarea id="description"
+                  maxlength="1000"
+                  placeholder="Explain what work you need..."
+                  required></textarea>
+
+        <button type="submit" id="submitButton">
+            Submit Booking
+        </button>
+
+    </form>
+
+    <div id="trackingResult">
+
+        <h3>✓ Booking Successful!</h3>
+
+        <p>Your booking has been submitted successfully.</p>
+
+        <p style="margin-top:12px;">Your Tracking Code:</p>
+
+        <div id="trackingCode"></div>
+
+        <button type="button" id="copyButton">
+            Copy Tracking Code
+        </button>
+
+        <p style="margin-top:12px;font-size:13px;">
+            Save this code. You will need it to check your booking status.
+        </p>
+
+        <a href="my-bookings.html" class="track-link">
+            Track My Booking →
+        </a>
+
+    </div>
+
+    <a href="workers.html" class="back-link">
+        ← Back to Find Workers
+    </a>
+
+</div>
+
+<script type="module">
+import { supabase } from './supabase.js';
+
+const params = new URLSearchParams(window.location.search);
+
+const workerInput = document.getElementById('workerName');
+const selectedWorker = params.get('worker') || '';
+
+workerInput.value = selectedWorker;
+
+const form = document.getElementById('bookingForm');
+const submitButton = document.getElementById('submitButton');
+
+const trackingResult = document.getElementById('trackingResult');
+const trackingCodeElement = document.getElementById('trackingCode');
+const copyButton = document.getElementById('copyButton');
+
+let currentTrackingCode = '';
+
+form.addEventListener('submit', async function(event) {
+
+    event.preventDefault();
+
+    if (!selectedWorker.trim()) {
+        alert('Please select a worker first.');
+        return;
+    }
+
+    const mobile = document.getElementById('mobile').value.trim();
+
+    if (!/^[6-9][0-9]{9}$/.test(mobile)) {
+        alert('Please enter a valid 10-digit Indian mobile number.');
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'Submitting...';
+
+    try {
+
+        const { data: trackingCode, error } = await supabase.rpc(
+            'create_booking',
+            {
+                p_worker_name: selectedWorker,
+                p_customer_name: document.getElementById('customerName').value.trim(),
+                p_mobile: mobile,
+                p_location: document.getElementById('location').value.trim(),
+                p_description: document.getElementById('description').value.trim()
+            }
+        );
+
+        if (error) throw error;
+
+        if (!trackingCode) {
+            throw new Error('No tracking code was returned.');
+        }
+
+        currentTrackingCode = trackingCode;
+
+        trackingCodeElement.textContent = trackingCode;
+
+        trackingResult.style.display = 'block';
+
+        form.reset();
+
+        workerInput.value = selectedWorker;
+
+        trackingResult.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+
+    } catch (error) {
+
+        console.error('Booking error:', error);
+
+        alert('Booking failed: ' + error.message);
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = 'Submit Booking';
+
+    }
+
+});
+
+copyButton.addEventListener('click', async function() {
+
+    if (!currentTrackingCode) return;
+
+    try {
+
+        await navigator.clipboard.writeText(currentTrackingCode);
+
+        copyButton.textContent = 'Copied Successfully!';
+
+    } catch (error) {
+
+        const range = document.createRange();
+        range.selectNodeContents(trackingCodeElement);
+
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+
+        alert('Tracking code selected. Press Ctrl + C to copy.');
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

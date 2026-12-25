@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Skill Connection</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #17243a;
+}
+
+header {
+    background: #142b49;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h2 {
+    color: white;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 14px;
+}
+
+header a:hover {
+    color: #f5c451;
+}
+
+.hero {
+    background: #1769aa;
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 45px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 13px;
+    box-shadow: 0 4px 18px #0000000c;
+}
+
+.card h2 {
+    margin-bottom: 18px;
+    color: #1769aa;
+}
+
+.card p {
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+.contact-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.contact-item strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.contact-item a {
+    color: #1769aa;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8e0eb;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 7px;
+    background: #1769aa;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #10558e;
+}
+
+footer {
+    background: #142b49;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 50px;
+}
+
+footer p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+@media(max-width: 700px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    header nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    header a {
+        margin-left: 0;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+        margin-top: 25px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Skill Connection</h2>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="workers.html">Find Workers</a>
+        <a href="my-bookings.html">Track Booking</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Contact Us</h1>
+    <p>Have a question or facing an issue? We'd like to hear from you.</p>
+</section>
+
+<main class="container">
+
+    <section class="card">
+        <h2>Get in Touch</h2>
+
+        <p>
+            Skill Connection helps customers connect with local
+            professionals for everyday services.
+        </p>
+
+        <p>
+            If you have questions about bookings, worker profiles
+            or using our website, contact our support team.
+        </p>
+
+        <div class="contact-item">
+            <strong>Email Support</strong>
+            <a href="mailto:skillconnection26@gmail.com">
+                skillconnection26@gmail.com
+            </a>
+        </div>
+
+        <div class="contact-item">
+            <strong>Website</strong>
+            <a href="index.html">Skill Connection</a>
+        </div>
+
+        <div class="contact-item">
+            <strong>Support Hours</strong>
+           <span>Monday – Saturday: 9:00 AM – 6:00 PM</span>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Send Us a Message</h2>
+
+        <p>
+            Use the button below to send your query through email.
+        </p>
+
+        <form id="contactForm">
+
+            <label for="name">Your Name</label>
+            <input type="text" id="name" maxlength="100" required>
+
+            <label for="email">Your Email</label>
+            <input type="email" id="email" maxlength="150" required>
+
+            <label for="message">Your Message</label>
+            <textarea id="message" maxlength="2000"
+                placeholder="How can we help you?" required></textarea>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Skill Connection. All rights reserved.</p>
+    <p>Connecting people with skilled professionals.</p>
+</footer>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    // Replace this with your real support email.
+    const supportEmail = 'skillconnection26@gmail.com';
+
+    if (supportEmail === 'skillconnection26@gmail.com') {
+        alert('Please configure your support email before using this form.');
+        return;
+    }
+
+    const subject = encodeURIComponent('Skill Connection Support Query');
+    const body = encodeURIComponent(
+        'Name: ' + name +
+        '\nEmail: ' + email +
+        '\n\nMessage:\n' + message
+    );
+
+    window.location.href =
+        'mailto:' + supportEmail +
+        '?subject=' + subject +
+        '&body=' + body;
+});
+</script>
+
+</body>
+</html>

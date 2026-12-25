@@ -9,87 +9,85 @@
     <style>
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
         }
 
         body {
-            background: #f2f6fc;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
             color: #17243a;
         }
 
         header {
             background: #123c69;
             color: white;
-            padding: 22px 8%;
-            font-size: 24px;
-            font-weight: bold;
+            padding: 20px;
+            text-align: center;
         }
 
         .container {
             max-width: 550px;
-            margin: 45px auto;
-            padding: 35px;
+            margin: 35px auto;
+            padding: 25px;
             background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 18px #dce3ed;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
         }
 
-        h1 {
+        h2 {
             text-align: center;
-            color: #174b83;
-            margin-bottom: 12px;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #69778a;
-            margin-bottom: 28px;
+            color: #123c69;
         }
 
         label {
             display: block;
+            margin-top: 15px;
             font-weight: bold;
-            margin-bottom: 8px;
-            margin-top: 17px;
         }
 
         input, select {
             width: 100%;
-            padding: 13px;
-            border: 1px solid #ccd5e2;
-            border-radius: 6px;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
             font-size: 15px;
         }
 
         button {
             width: 100%;
-            padding: 14px;
-            margin-top: 25px;
-            background: #174b83;
+            padding: 13px;
+            margin-top: 22px;
+            background: #123c69;
             color: white;
             border: none;
-            border-radius: 6px;
+            border-radius: 5px;
             font-size: 16px;
             cursor: pointer;
         }
 
         button:hover {
-            background: #0e345d;
+            background: #0b2b4d;
         }
 
         .note {
             text-align: center;
-            margin-top: 18px;
-            color: #69778a;
-            font-size: 13px;
+            color: #555;
+            margin-top: 20px;
         }
 
         footer {
             text-align: center;
             padding: 20px;
-            color: #69778a;
+            background: #123c69;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px 12px;
+                padding: 20px;
+            }
         }
     </style>
 </head>
@@ -97,53 +95,51 @@
 <body>
 
 <header>
-    Skill Connection
+    <h1>Skill Connection</h1>
+    <p>Become a Service Partner</p>
 </header>
 
 <div class="container">
 
-    <h1>Become a Service Partner</h1>
-
-    <p class="subtitle">
-        Join Skill Connection and grow your work opportunities.
-    </p>
+    <h2>Worker Registration</h2>
 
     <form id="workerForm">
 
-        <label for="name">Full Name</label>
-        <input type="text" id="name" placeholder="Enter your full name" required>
+        <label>Full Name</label>
+        <input type="text" name="name" required>
 
-        <label for="mobile">Mobile Number</label>
-        <input type="tel" id="mobile"
-               placeholder="Enter 10-digit mobile number"
-               pattern="[0-9]{10}" maxlength="10" required>
+        <label>Mobile Number</label>
+        <input type="tel" name="mobile"
+               pattern="[0-9]{10}"
+               maxlength="10"
+               required>
 
-        <label for="skill">Select Your Skill</label>
-        <select id="skill" required>
-            <option value="">Choose your profession</option>
-            <option>Electrician</option>
-            <option>Plumber</option>
-            <option>Carpenter</option>
-            <option>Painter</option>
-            <option>Construction Worker</option>
-            <option>Other</option>
+        <label>Your Skill</label>
+        <select name="skill" required>
+            <option value="">Select your skill</option>
+            <option value="Electrician">Electrician</option>
+            <option value="Plumber">Plumber</option>
+            <option value="Carpenter">Carpenter</option>
+            <option value="Painter">Painter</option>
+            <option value="Construction Worker">Construction Worker</option>
+            <option value="Other">Other</option>
         </select>
 
-        <label for="location">Working Location</label>
-        <input type="text" id="location"
-               placeholder="Enter your area or city" required>
+        <label>Working Location</label>
+        <input type="text" name="location" required>
 
-        <label for="experience">Years of Experience</label>
-        <select id="experience" required>
+        <label>Experience</label>
+        <select name="experience" required>
             <option value="">Select experience</option>
-            <option>Fresher</option>
-            <option>1–2 Years</option>
-            <option>3–5 Years</option>
-            <option>6–10 Years</option>
-            <option>Above 10 Years</option>
+            <option value="Less than 1 year">Less than 1 year</option>
+            <option value="1-3 years">1-3 years</option>
+            <option value="3-5 years">3-5 years</option>
+            <option value="More than 5 years">More than 5 years</option>
         </select>
 
-        <button type="submit">Submit Application</button>
+        <button type="submit" id="submitButton">
+            Submit Application
+        </button>
 
     </form>
 
@@ -157,11 +153,48 @@
     © 2026 Skill Connection
 </footer>
 
-<script>
-    document.getElementById("workerForm").addEventListener("submit", function(event) {
+<script type="module">
+    import { supabase } from './supabase.js';
+
+    const form = document.getElementById('workerForm');
+    const button = document.getElementById('submitButton');
+
+    form.addEventListener('submit', async function(event) {
+
         event.preventDefault();
-        alert("Registration form completed! Database connection will be added soon.");
-        this.reset();
+
+        button.disabled = true;
+        button.textContent = 'Submitting...';
+
+        const worker = {
+            full_name: form.elements['name'].value.trim(),
+            mobile: form.elements['mobile'].value.trim(),
+            skill: form.elements['skill'].value,
+            location: form.elements['location'].value.trim(),
+            experience: form.elements['experience'].value
+        };
+
+        try {
+            const { error } = await supabase
+                .from('workers')
+                .insert([worker]);
+
+            if (error) {
+                throw error;
+            }
+
+            alert('Your worker application was submitted successfully!');
+            form.reset();
+
+        } catch (error) {
+            console.error(error);
+            alert('Registration failed. Please try again.');
+
+        } finally {
+            button.disabled = false;
+            button.textContent = 'Submit Application';
+        }
+
     });
 </script>
 

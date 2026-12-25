@@ -1,0 +1,272 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Bookings | Skill Connection</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f3f6fb;
+    color: #17243a;
+}
+
+header {
+    background: #123c69;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+.container {
+    max-width: 550px;
+    background: white;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #dce3ed;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 15px 0;
+    border: 1px solid #ccd5e2;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background: #174b83;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #10365f;
+}
+
+#result {
+    margin-top: 22px;
+    overflow-wrap: anywhere;
+}
+
+.booking-card {
+    border: 1px solid #dce3ed;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 15px;
+    line-height: 1.7;
+}
+
+.booking-card p {
+    margin: 9px 0;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.pending {
+    background: #fff0c2;
+    color: #8a6000;
+}
+
+.approved {
+    background: #d9f5e4;
+    color: #14733b;
+}
+
+.rejected {
+    background: #ffe0e0;
+    color: #b42318;
+}
+
+.completed {
+    background: #dceaff;
+    color: #174b83;
+}
+
+.review-message {
+    background: #eaf7ee;
+    color: #176b36;
+    padding: 12px;
+    border-radius: 7px;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #65758b;
+}
+
+@media(max-width: 600px) {
+    .container {
+        margin: 20px 12px;
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Skill Connection</h2>
+    <p>Track Your Booking</p>
+</header>
+
+<div class="container">
+
+    <h2>My Bookings</h2>
+
+    <p>Enter your booking tracking code below.</p>
+
+    <form id="trackingForm">
+        <input
+            type="text"
+            id="trackingCode"
+            placeholder="Enter tracking code"
+            required
+        >
+
+        <button type="submit">Check Status</button>
+    </form>
+
+    <div id="result"></div>
+
+</div>
+
+<footer>
+    Skill Connection | 2026
+</footer>
+
+<script type="module">
+import { supabase } from './supabase.js';
+
+const form = document.getElementById('trackingForm');
+const result = document.getElementById('result');
+
+form.addEventListener('submit', async function(event) {
+    event.preventDefault();
+
+    const code = document.getElementById('trackingCode')
+        .value.trim();
+
+    result.textContent = 'Checking booking...';
+
+    try {
+        const { data, error } = await supabase.rpc(
+            'get_booking_status',
+            { p_tracking_code: code }
+        );
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) {
+            result.textContent =
+                'No booking found. Please check your tracking code.';
+            return;
+        }
+
+        const booking = Array.isArray(data) ? data[0] : data;
+
+        result.replaceChildren();
+
+        const card = document.createElement('div');
+        card.className = 'booking-card';
+
+        const heading = document.createElement('h3');
+        heading.textContent = 'Booking Details';
+
+        const tracking = document.createElement('p');
+        tracking.textContent = 'Tracking Code: ' + code;
+
+        const worker = document.createElement('p');
+        worker.textContent = 'Worker: ' + booking.worker_name;
+
+        const customer = document.createElement('p');
+        customer.textContent = 'Customer: ' +
+            (booking.customer_name || 'Not available');
+
+        const date = document.createElement('p');
+        date.textContent = 'Booking Date: ' +
+            (booking.created_at
+                ? new Date(booking.created_at).toLocaleString()
+                : 'Not available');
+
+        const statusLabel = document.createElement('p');
+        statusLabel.textContent = 'Booking Status: ';
+
+        const status = document.createElement('span');
+        const currentStatus = String(booking.status || 'pending').toLowerCase();
+
+        status.className = 'status ' +
+            (['pending', 'approved', 'rejected', 'completed'].includes(currentStatus)
+                ? currentStatus : 'pending');
+
+        status.textContent = currentStatus.toUpperCase();
+
+        statusLabel.appendChild(status);
+
+        card.append(heading, tracking, worker, customer, date, statusLabel);
+
+        if (currentStatus === 'completed') {
+            const review = document.createElement('div');
+            review.className = 'review-message';
+            review.textContent =
+                'Your booking is completed! You can now visit the worker profile and submit your review using this tracking code.';
+            card.appendChild(review);
+        }
+
+        if (currentStatus === 'pending') {
+            const message = document.createElement('p');
+            message.textContent =
+                'Your booking is waiting for admin approval.';
+            card.appendChild(message);
+        }
+
+        if (currentStatus === 'approved') {
+            const message = document.createElement('p');
+            message.textContent =
+                'Your booking has been approved. Please coordinate with the worker.';
+            card.appendChild(message);
+        }
+
+        if (currentStatus === 'rejected') {
+            const message = document.createElement('p');
+            message.textContent =
+                'Unfortunately, this booking was rejected.';
+            card.appendChild(message);
+        }
+
+        result.appendChild(card);
+
+    } catch (error) {
+        console.error('Booking tracking error:', error);
+        result.textContent =
+            'Unable to check booking. Please try again.';
+    }
+});
+</script>
+
+</body>
+</html>
+```

@@ -2,143 +2,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Find Workers | Skill Connection</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Workers | Skill Connection</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-        body {
-            background: #f5f7fb;
-            color: #17243a;
-        }
+body {
+    background: #f5f7fb;
+    color: #17243a;
+}
 
-        header {
-            background: #123c69;
-            color: white;
-            padding: 22px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+header {
+    background: #123c69;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-        header h2 {
-            font-size: 24px;
-        }
+header a {
+    color: white;
+    text-decoration: none;
+}
 
-        header a {
-            color: white;
-            text-decoration: none;
-        }
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
 
-        .hero {
-            text-align: center;
-            padding: 50px 20px;
-            background: #e5efff;
-        }
+h1 {
+    color: #174b83;
+    text-align: center;
+    margin-bottom: 10px;
+}
 
-        .hero h1 {
-            font-size: 35px;
-            margin-bottom: 12px;
-        }
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
 
-        .hero p {
-            color: #64748b;
-        }
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
 
-        .notice {
-            max-width: 900px;
-            margin: 25px auto 0;
-            padding: 15px;
-            background: #fff4d6;
-            border-radius: 8px;
-            color: #795400;
-            text-align: center;
-        }
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #ccd5e2;
+    border-radius: 7px;
+    font-size: 15px;
+}
 
-        .worker-section {
-            padding: 45px 7%;
-        }
+.search-box button,
+.worker-card button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #174b83;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
 
-        .worker-section h2 {
-            margin-bottom: 25px;
-        }
+#workerList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+}
 
-        .worker-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 22px;
-        }
+.worker-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #dce3ed;
+    text-align: center;
+}
 
-        .worker-card {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px #dce3ed;
-            text-align: center;
-        }
+.worker-photo {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 15px;
+    border: 3px solid #e5efff;
+}
 
-        .avatar {
-            font-size: 48px;
-            margin-bottom: 15px;
-        }
+.photo-placeholder {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #e5efff;
+    color: #174b83;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 45px;
+    font-weight: bold;
+    margin: 0 auto 15px;
+}
 
-        .worker-card h3 {
-            color: #174b83;
-            margin-bottom: 10px;
-        }
+.worker-card h2 {
+    color: #174b83;
+    margin-bottom: 12px;
+    font-size: 21px;
+}
 
-        .worker-card p {
-            color: #64748b;
-            margin: 8px 0;
-            font-size: 14px;
-        }
+.worker-card p {
+    margin: 8px 0;
+    color: #475569;
+    overflow-wrap: anywhere;
+}
 
-        .sample-tag {
-            display: inline-block;
-            background: #fff0d9;
-            color: #895400;
-            padding: 5px 10px;
-            border-radius: 15px;
-            font-size: 12px;
-            margin-top: 12px;
-        }
+.worker-card button {
+    margin: 15px 3px 0;
+}
 
-        .back-button {
-            display: block;
-            width: fit-content;
-            margin: 35px auto;
-            padding: 13px 25px;
-            background: #174b83;
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
-        }
+.worker-card .book-button {
+    background: #198754;
+}
 
-        footer {
-            background: #123c69;
-            color: white;
-            text-align: center;
-            padding: 22px;
-        }
+#message {
+    text-align: center;
+    margin: 25px 0;
+    color: #475569;
+}
 
-        @media(max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 12px;
-            }
+footer {
+    background: #123c69;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+}
 
-            .hero h1 {
-                font-size: 28px;
-            }
-        }
-    </style>
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box button {
+        width: 100%;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -148,67 +172,254 @@
     <a href="index.html">Home</a>
 </header>
 
-<section class="hero">
-    <h1>Find Skilled Professionals</h1>
-    <p>Explore professionals for your home and business needs.</p>
-</section>
+<main class="container">
 
-<div class="notice">
-    These are sample profiles for demonstration only.
-    No workers are currently available for booking.
-</div>
+    <h1>Find Skilled Workers</h1>
+    <p class="subtitle">
+        Find trusted workers for your service needs.
+    </p>
 
-<section class="worker-section">
-
-    <h2>Explore Worker Categories</h2>
-
-    <div class="worker-grid">
-
-        <div class="worker-card">
-            <div class="avatar">⚡</div>
-            <h3>Electricians</h3>
-            <p>Electrical repairs and installations.</p>
-            <span class="sample-tag">Sample Category</span>
-        </div>
-
-        <div class="worker-card">
-            <div class="avatar">🔧</div>
-            <h3>Plumbers</h3>
-            <p>Water and plumbing services.</p>
-            <span class="sample-tag">Sample Category</span>
-        </div>
-
-        <div class="worker-card">
-            <div class="avatar">🪚</div>
-            <h3>Carpenters</h3>
-            <p>Furniture and woodwork.</p>
-            <span class="sample-tag">Sample Category</span>
-        </div>
-
-        <div class="worker-card">
-            <div class="avatar">🎨</div>
-            <h3>Painters</h3>
-            <p>Painting and renovation.</p>
-            <span class="sample-tag">Sample Category</span>
-        </div>
-
-        <div class="worker-card">
-            <div class="avatar">🏗️</div>
-            <h3>Construction Workers</h3>
-            <p>Building and construction work.</p>
-            <span class="sample-tag">Sample Category</span>
-        </div>
-
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by skill, name or location..."
+        >
+        <button id="searchButton">Search</button>
     </div>
 
-    <a href="index.html" class="back-button">Back to Homepage</a>
+    <div id="message">Loading workers...</div>
+    <div id="workerList"></div>
 
-</section>
+</main>
 
 <footer>
     <p>Skill Connection | Connecting Skills with Opportunities</p>
     <p>© 2026 Skill Connection</p>
 </footer>
+
+<script type="module">
+import { supabase } from './supabase.js';
+
+const workerList = document.getElementById('workerList');
+const message = document.getElementById('message');
+const searchInput = document.getElementById('searchInput');
+const searchButton = document.getElementById('searchButton');
+
+let allWorkers = [];
+
+const params = new URLSearchParams(window.location.search);
+
+const initialService = params.get('service') || '';
+const initialLocation = params.get('location') || '';
+
+searchInput.value = [initialService, initialLocation]
+    .filter(Boolean)
+    .join(' ');
+
+
+// GET WORKER PHOTO
+
+async function getPhotoUrl(photoPath) {
+    if (!photoPath) return null;
+
+    const { data, error } = await supabase.storage
+        .from('worker-photos')
+        .createSignedUrl(photoPath, 3600);
+
+    if (error) {
+        console.error('Photo error:', error);
+        return null;
+    }
+
+    return data.signedUrl;
+}
+
+
+// CREATE PHOTO PLACEHOLDER
+
+function createPlaceholder(name) {
+    const placeholder = document.createElement('div');
+
+    placeholder.className = 'photo-placeholder';
+    placeholder.textContent =
+        (name || 'W').charAt(0).toUpperCase();
+
+    return placeholder;
+}
+
+
+// LOAD APPROVED WORKERS
+
+async function loadWorkers() {
+    message.textContent = 'Loading workers...';
+    workerList.replaceChildren();
+
+    try {
+        const { data, error } = await supabase
+            .from('workers')
+            .select('id, full_name, skill, location, experience, photo_url')
+            .eq('status', 'approved')
+            .order('created_at', { ascending: false });
+
+        if (error) throw error;
+
+        allWorkers = data || [];
+
+        if (allWorkers.length === 0) {
+            message.textContent = 'No approved workers available yet.';
+            return;
+        }
+
+        displayWorkers(allWorkers);
+
+    } catch (error) {
+        console.error('Worker loading error:', error);
+        message.textContent =
+            'Unable to load workers. Please try again.';
+    }
+}
+
+
+// DISPLAY WORKER CARDS
+
+async function displayWorkers(workers) {
+    workerList.replaceChildren();
+
+    if (workers.length === 0) {
+        message.textContent = 'No matching workers found.';
+        return;
+    }
+
+    message.textContent =
+        workers.length + (workers.length === 1
+            ? ' worker found'
+            : ' workers found');
+
+    for (const worker of workers) {
+
+        const card = document.createElement('div');
+        card.className = 'worker-card';
+
+        // PHOTO
+
+        let photoElement = createPlaceholder(worker.full_name);
+
+        if (worker.photo_url) {
+            const photoUrl = await getPhotoUrl(worker.photo_url);
+
+            if (photoUrl) {
+                const photo = document.createElement('img');
+                photo.className = 'worker-photo';
+                photo.src = photoUrl;
+                photo.alt = worker.full_name + ' profile photo';
+
+                photo.onerror = () => {
+                    photo.replaceWith(
+                        createPlaceholder(worker.full_name)
+                    );
+                };
+
+                photoElement = photo;
+            }
+        }
+
+        // NAME
+
+        const name = document.createElement('h2');
+        name.textContent = worker.full_name;
+
+        // DETAILS
+
+        const skill = document.createElement('p');
+        skill.textContent = 'Skill: ' + (worker.skill || 'Not provided');
+
+        const location = document.createElement('p');
+        location.textContent =
+            'Location: ' + (worker.location || 'Not provided');
+
+        const experience = document.createElement('p');
+        experience.textContent =
+            'Experience: ' + (worker.experience || 'Not provided');
+
+        // VIEW PROFILE BUTTON
+
+        const profileButton = document.createElement('button');
+        profileButton.textContent = 'View Profile';
+
+        profileButton.addEventListener('click', () => {
+            window.location.href =
+                'worker-profile.html?id=' +
+                encodeURIComponent(worker.id);
+        });
+
+        // BOOK NOW BUTTON
+
+        const bookButton = document.createElement('button');
+        bookButton.className = 'book-button';
+        bookButton.textContent = 'Book Now';
+
+        bookButton.addEventListener('click', () => {
+            window.location.href =
+                'booking.html?worker=' +
+                encodeURIComponent(worker.full_name);
+        });
+
+        card.append(
+            photoElement,
+            name,
+            skill,
+            location,
+            experience,
+            profileButton,
+            bookButton
+        );
+
+        workerList.appendChild(card);
+    }
+}
+
+
+// SEARCH WORKERS
+
+function searchWorkers() {
+    const searchText = searchInput.value.trim().toLowerCase();
+
+    if (!searchText) {
+        displayWorkers(allWorkers);
+        return;
+    }
+
+    const filteredWorkers = allWorkers.filter(worker => {
+        const searchableText = [
+            worker.full_name,
+            worker.skill,
+            worker.location,
+            worker.experience
+        ].join(' ').toLowerCase();
+
+        return searchableText.includes(searchText);
+    });
+
+    displayWorkers(filteredWorkers);
+}
+
+searchButton.addEventListener('click', searchWorkers);
+
+searchInput.addEventListener('input', searchWorkers);
+
+searchInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+        searchWorkers();
+    }
+});
+
+
+// START
+
+loadWorkers();
+
+</script>
 
 </body>
 </html>

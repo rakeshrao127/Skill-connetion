@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -229,6 +229,7 @@ const workerId = params.get('id');
 
 let currentWorker = null;
 
+
 // GET WORKER PHOTO
 
 async function getPhotoUrl(photoPath) {
@@ -246,6 +247,7 @@ async function getPhotoUrl(photoPath) {
     return data.signedUrl;
 }
 
+
 // PLACEHOLDER PHOTO
 
 function createPlaceholder(name) {
@@ -256,6 +258,7 @@ function createPlaceholder(name) {
 
     return placeholder;
 }
+
 
 // LOAD WORKER PROFILE
 
@@ -328,12 +331,16 @@ async function loadProfile() {
             profile.appendChild(div);
         });
 
+        // BOOK NOW BUTTON
+
         const bookButton = document.createElement('button');
         bookButton.textContent = 'Book Now';
 
         bookButton.addEventListener('click', () => {
             window.location.href =
-                'booking.html?worker=' +
+                'booking.html?id=' +
+                encodeURIComponent(worker.id) +
+                '&worker=' +
                 encodeURIComponent(worker.full_name);
         });
 
@@ -353,6 +360,7 @@ async function loadProfile() {
             'Unable to load worker profile. Please try again.';
     }
 }
+
 
 // LOAD CUSTOMER REVIEWS
 
@@ -436,6 +444,7 @@ async function loadReviews(id) {
         reviewList.appendChild(card);
     });
 }
+
 
 // CUSTOMER REVIEW FORM
 
@@ -546,6 +555,7 @@ function createReviewForm(id) {
     });
 }
 
+
 // REFRESH REVIEWS AFTER SUBMISSION
 
 async function refreshReviews(id) {
@@ -563,3 +573,4 @@ loadProfile();
 </script>
 </body>
 </html>
+```

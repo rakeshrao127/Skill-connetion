@@ -2,102 +2,129 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Customer Registration | Skill Connection</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Registration | Skill Connection</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-        body {
-            background: #f2f6fc;
-            color: #17243a;
-        }
+body {
+    background: #f2f6fc;
+    color: #17243a;
+}
 
-        header {
-            background: #123c69;
-            color: white;
-            padding: 22px 8%;
-            font-size: 24px;
-            font-weight: bold;
-        }
+header {
+    background: #123c69;
+    color: white;
+    padding: 22px 8%;
+    font-size: 24px;
+    font-weight: bold;
+}
 
-        .container {
-            max-width: 550px;
-            margin: 45px auto;
-            padding: 35px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 18px #dce3ed;
-        }
+.container {
+    max-width: 550px;
+    margin: 45px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px #dce3ed;
+}
 
-        h1 {
-            text-align: center;
-            color: #174b83;
-            margin-bottom: 12px;
-        }
+h1, h2 {
+    text-align: center;
+    color: #174b83;
+    margin-bottom: 12px;
+}
 
-        .subtitle {
-            text-align: center;
-            color: #69778a;
-            margin-bottom: 28px;
-        }
+h2 {
+    margin-top: 30px;
+    font-size: 20px;
+}
 
-        label {
-            display: block;
-            font-weight: bold;
-            margin: 17px 0 8px;
-        }
+.subtitle {
+    text-align: center;
+    color: #69778a;
+    margin-bottom: 28px;
+}
 
-        input {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #ccd5e2;
-            border-radius: 6px;
-            font-size: 15px;
-        }
+label {
+    display: block;
+    font-weight: bold;
+    margin: 17px 0 8px;
+}
 
-        button {
-            width: 100%;
-            padding: 14px;
-            margin-top: 25px;
-            background: #174b83;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            cursor: pointer;
-        }
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccd5e2;
+    border-radius: 6px;
+    font-size: 15px;
+}
 
-        button:hover {
-            background: #0e345d;
-        }
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: #174b83;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
 
-        .note {
-            text-align: center;
-            margin-top: 18px;
-            color: #69778a;
-            font-size: 13px;
-        }
+button:hover {
+    background: #0e345d;
+}
 
-        footer {
-            text-align: center;
-            padding: 20px;
-            color: #69778a;
-        }
-    </style>
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.note {
+    text-align: center;
+    margin-top: 18px;
+    color: #69778a;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.note a {
+    color: #174b83;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#message, #resendMessage {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #69778a;
+}
+
+.divider {
+    border-top: 1px solid #dce3ed;
+    margin-top: 30px;
+}
+</style>
 </head>
 
 <body>
 
-<header>
-    Skill Connection
-</header>
+<header>Skill Connection</header>
 
 <div class="container">
 
@@ -120,62 +147,210 @@
 
         <label for="email">Email Address</label>
         <input type="email" id="email"
-               placeholder="Enter your email">
+               placeholder="Enter your email" required>
+
+        <label for="password">Create Password</label>
+        <input type="password" id="password"
+               placeholder="Minimum 6 characters"
+               minlength="6" required>
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword"
+               placeholder="Re-enter your password"
+               minlength="6" required>
 
         <label for="location">Your Location</label>
         <input type="text" id="location"
                placeholder="Enter your area or city" required>
 
-        <button type="submit">Create Account</button>
+        <button type="submit" id="registerButton">
+            Create Account
+        </button>
 
     </form>
 
+    <p id="message"></p>
+
+    <div class="divider"></div>
+
+    <h2>Didn't receive confirmation?</h2>
+
+    <p class="subtitle">
+        Enter your registered email to receive a new confirmation link.
+    </p>
+
+    <form id="resendForm">
+        <label for="resendEmail">Registered Email Address</label>
+        <input type="email" id="resendEmail"
+               placeholder="Enter your registered email" required>
+
+        <button type="submit" id="resendButton">
+            Resend Confirmation Email
+        </button>
+    </form>
+
+    <p id="resendMessage"></p>
+
     <p class="note">
-        Welcome to Skill Connection!
+        Already have an account?
+        <a href="customer-login.html">Login here</a>
+        <br>
+        <a href="index.html">Back to Home</a>
     </p>
 
 </div>
 
-<footer>
-    © 2026 Skill Connection
-</footer>
+<footer>© 2026 Skill Connection</footer>
 
 <script type="module">
-    import { supabase } from './supabase.js';
+import { supabase } from './supabase.js';
 
-    const form = document.getElementById('customerForm');
-    const button = form.querySelector('button');
+const SITE_URL =
+    'https://rakeshrao127.github.io/Skill-connetion/';
 
-    form.addEventListener('submit', async function(event) {
-        event.preventDefault();
+const form = document.getElementById('customerForm');
+const button = document.getElementById('registerButton');
+const message = document.getElementById('message');
 
-        button.disabled = true;
-        button.textContent = 'Creating Account...';
+const resendForm = document.getElementById('resendForm');
+const resendButton = document.getElementById('resendButton');
+const resendMessage = document.getElementById('resendMessage');
+
+// CUSTOMER REGISTRATION
+
+form.addEventListener('submit', async function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const mobile = document.getElementById('mobile').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmPassword =
+        document.getElementById('confirmPassword').value;
+    const location = document.getElementById('location').value.trim();
+
+    message.textContent = '';
+    message.style.color = 'red';
+
+    if (password !== confirmPassword) {
+        message.textContent = 'Passwords do not match.';
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = 'Creating Account...';
+
+    try {
+
+        const { data, error } = await supabase.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                emailRedirectTo: SITE_URL,
+                data: {
+                    full_name: name,
+                    mobile: mobile,
+                    location: location
+                }
+            }
+        });
+
+        if (error) throw error;
+
+        if (!data.user) {
+            throw new Error('Account creation could not be confirmed.');
+        }
 
         const customer = {
-            full_name: document.getElementById('name').value.trim(),
-            mobile: document.getElementById('mobile').value.trim(),
-            email: document.getElementById('email').value.trim() || null,
-            location: document.getElementById('location').value.trim()
+            full_name: name,
+            mobile: mobile,
+            email: email,
+            location: location
         };
 
-        try {
-            const { error } = await supabase
-                .from('customers')
-                .insert([customer]);
+        const { error: insertError } = await supabase
+            .from('customers')
+            .insert([customer]);
 
-            if (error) throw error;
-
-            alert('Customer registration successful!');
-            form.reset();
-
-        } catch (error) {
-            console.error(error);
-            alert('Registration failed: ' + error.message);
-
-        } finally {
-            button.disabled = false;
-            button.textContent = 'Create Account';
+        if (insertError) {
+            throw new Error(
+                'Account created, but customer details could not be saved: ' +
+                insertError.message
+            );
         }
-    });
+
+        message.style.color = 'green';
+
+        if (data.session) {
+            message.textContent =
+                'Registration successful! You can now log in.';
+        } else {
+            message.textContent =
+                'Account created! Check your email and click the confirmation link.';
+        }
+
+        form.reset();
+
+    } catch (error) {
+
+        console.error(error);
+        message.style.color = 'red';
+        message.textContent = 'Registration failed: ' + error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = 'Create Account';
+    }
+});
+
+
+// RESEND CONFIRMATION EMAIL
+
+resendForm.addEventListener('submit', async function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById('resendEmail')
+        .value.trim();
+
+    resendButton.disabled = true;
+    resendButton.textContent = 'Sending...';
+
+    resendMessage.textContent = '';
+    resendMessage.style.color = 'red';
+
+    try {
+
+        const { error } = await supabase.auth.resend({
+            type: 'signup',
+            email: email,
+            options: {
+                emailRedirectTo: SITE_URL
+            }
+        });
+
+        if (error) throw error;
+
+        resendMessage.style.color = 'green';
+        resendMessage.textContent =
+            'Confirmation email sent! Check your inbox.';
+
+    } catch (error) {
+
+        console.error(error);
+        resendMessage.style.color = 'red';
+        resendMessage.textContent =
+            'Could not send email: ' + error.message;
+
+    } finally {
+
+        resendButton.disabled = false;
+        resendButton.textContent = 'Resend Confirmation Email';
+    }
+});
 </script>
+
+</body>
+</html>

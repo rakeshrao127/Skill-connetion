@@ -175,6 +175,7 @@ footer {
 <main class="container">
 
     <h1>Find Skilled Workers</h1>
+
     <p class="subtitle">
         Find trusted workers for your service needs.
     </p>
@@ -271,7 +272,8 @@ async function loadWorkers() {
             return;
         }
 
-        displayWorkers(allWorkers);
+        // Apply homepage search automatically
+        searchWorkers();
 
     } catch (error) {
         console.error('Worker loading error:', error);
@@ -332,7 +334,8 @@ async function displayWorkers(workers) {
         // DETAILS
 
         const skill = document.createElement('p');
-        skill.textContent = 'Skill: ' + (worker.skill || 'Not provided');
+        skill.textContent =
+            'Skill: ' + (worker.skill || 'Not provided');
 
         const location = document.createElement('p');
         location.textContent =
@@ -361,7 +364,9 @@ async function displayWorkers(workers) {
 
         bookButton.addEventListener('click', () => {
             window.location.href =
-                'booking.html?worker=' +
+                'booking.html?id=' +
+                encodeURIComponent(worker.id) +
+                '&worker=' +
                 encodeURIComponent(worker.full_name);
         });
 
@@ -383,6 +388,7 @@ async function displayWorkers(workers) {
 // SEARCH WORKERS
 
 function searchWorkers() {
+
     const searchText = searchInput.value.trim().toLowerCase();
 
     if (!searchText) {
@@ -390,23 +396,43 @@ function searchWorkers() {
         return;
     }
 
+    const searchWords = searchText
+        .split(/\s+/)
+        .filter(Boolean);
+
     const filteredWorkers = allWorkers.filter(worker => {
+
         const searchableText = [
             worker.full_name,
             worker.skill,
             worker.location,
             worker.experience
-        ].join(' ').toLowerCase();
+        ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
 
-        return searchableText.includes(searchText);
+        // Every search word must match
+        return searchWords.every(word =>
+            searchableText.includes(word)
+        );
     });
 
     displayWorkers(filteredWorkers);
 }
 
+
+// SEARCH BUTTON
+
 searchButton.addEventListener('click', searchWorkers);
 
+
+// LIVE SEARCH
+
 searchInput.addEventListener('input', searchWorkers);
+
+
+// ENTER KEY SEARCH
 
 searchInput.addEventListener('keydown', event => {
     if (event.key === 'Enter') {

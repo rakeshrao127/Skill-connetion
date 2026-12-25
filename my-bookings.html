@@ -58,6 +58,11 @@ button:hover {
     background: #10365f;
 }
 
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 #result {
     margin-top: 22px;
     overflow-wrap: anywhere;
@@ -75,12 +80,12 @@ button:hover {
     margin: 9px 0;
 }
 
-.status {
-    display: inline-block;
-    padding: 6px 13px;
-    border-radius: 20px;
+.notification {
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
     font-weight: bold;
-    font-size: 13px;
+    line-height: 1.5;
 }
 
 .pending {
@@ -103,12 +108,27 @@ button:hover {
     color: #174b83;
 }
 
+.status {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
 .review-message {
     background: #eaf7ee;
     color: #176b36;
     padding: 12px;
     border-radius: 7px;
     margin-top: 15px;
+}
+
+.auto-update {
+    margin-top: 15px;
+    color: #64748b;
+    font-size: 12px;
+    text-align: center;
 }
 
 footer {
@@ -147,7 +167,9 @@ footer {
             required
         >
 
-        <button type="submit">Check Status</button>
+        <button type="submit" id="checkButton">
+            Check Status
+        </button>
     </form>
 
     <div id="result"></div>
@@ -163,108 +185,214 @@ import { supabase } from './supabase.js';
 
 const form = document.getElementById('trackingForm');
 const result = document.getElementById('result');
+const checkButton = document.getElementById('checkButton');
 
-form.addEventListener('submit', async function(event) {
-    event.preventDefault();
+let currentCode = '';
+let previousStatus = null;
+let pollTimer = null;
+let checking = false;
 
-    const code = document.getElementById('trackingCode')
-        .value.trim();
+function createElement(tag, text, className = '') {
+    const element = document.createElement(tag);
+    element.textContent = text;
 
-    result.textContent = 'Checking booking...';
+    if (className) {
+        element.className = className;
+    }
+
+    return element;
+}
+
+function getStatusMessage(status, changed) {
+
+    const messages = {
+        pending: 'Your booking is waiting for admin approval.',
+        approved: 'Your booking has been approved! Please coordinate with the worker.',
+        rejected: 'Your booking has been rejected. Please contact the administrator.',
+        completed: 'Your booking is completed! You can now submit a review.'
+    };
+
+    if (changed) {
+        return 'Booking status updated! ' + messages[status];
+    }
+
+    return messages[status] || 'Your booking status is being checked.';
+}
+
+async function checkBooking(initial = false) {
+
+    if (!currentCode || checking) return;
+
+    checking = true;
+
+    if (initial) {
+        checkButton.disabled = true;
+        checkButton.textContent = 'Checking...';
+        result.textContent = 'Checking booking...';
+    }
 
     try {
+
         const { data, error } = await supabase.rpc(
             'get_booking_status',
-            { p_tracking_code: code }
+            { p_tracking_code: currentCode }
         );
 
         if (error) throw error;
 
-        if (!data || data.length === 0) {
-            result.textContent =
-                'No booking found. Please check your tracking code.';
+        if (!data || (Array.isArray(data) && data.length === 0)) {
+
+            if (initial) {
+                result.textContent =
+                    'No booking found. Please check your tracking code.';
+            }
+
+            clearInterval(pollTimer);
+            pollTimer = null;
             return;
         }
 
         const booking = Array.isArray(data) ? data[0] : data;
 
+        const currentStatus = String(
+            booking.status || 'pending'
+        ).toLowerCase();
+
+        const validStatuses = [
+            'pending',
+            'approved',
+            'rejected',
+            'completed'
+        ];
+
+        const safeStatus = validStatuses.includes(currentStatus)
+            ? currentStatus
+            : 'pending';
+
+        const changed = previousStatus !== null &&
+                        previousStatus !== safeStatus;
+
+        previousStatus = safeStatus;
+
         result.replaceChildren();
 
-        const card = document.createElement('div');
-        card.className = 'booking-card';
+        const card = createElement('div', '', 'booking-card');
 
-        const heading = document.createElement('h3');
-        heading.textContent = 'Booking Details';
+        const heading = createElement('h3', 'Booking Details');
 
-        const tracking = document.createElement('p');
-        tracking.textContent = 'Tracking Code: ' + code;
+        const notification = createElement(
+            'div',
+            getStatusMessage(safeStatus, changed),
+            'notification ' + safeStatus
+        );
 
-        const worker = document.createElement('p');
-        worker.textContent = 'Worker: ' + booking.worker_name;
+        const tracking = createElement(
+            'p',
+            'Tracking Code: ' + currentCode
+        );
 
-        const customer = document.createElement('p');
-        customer.textContent = 'Customer: ' +
-            (booking.customer_name || 'Not available');
+        const worker = createElement(
+            'p',
+            'Worker: ' + (booking.worker_name || 'Not available')
+        );
 
-        const date = document.createElement('p');
-        date.textContent = 'Booking Date: ' +
+        const customer = createElement(
+            'p',
+            'Customer: ' + (booking.customer_name || 'Not available')
+        );
+
+        const date = createElement(
+            'p',
+            'Booking Date: ' +
             (booking.created_at
                 ? new Date(booking.created_at).toLocaleString()
-                : 'Not available');
+                : 'Not available')
+        );
 
-        const statusLabel = document.createElement('p');
-        statusLabel.textContent = 'Booking Status: ';
+        const statusLabel = createElement('p', 'Booking Status: ');
 
-        const status = document.createElement('span');
-        const currentStatus = String(booking.status || 'pending').toLowerCase();
-
-        status.className = 'status ' +
-            (['pending', 'approved', 'rejected', 'completed'].includes(currentStatus)
-                ? currentStatus : 'pending');
-
-        status.textContent = currentStatus.toUpperCase();
+        const status = createElement(
+            'span',
+            safeStatus.toUpperCase(),
+            'status ' + safeStatus
+        );
 
         statusLabel.appendChild(status);
 
-        card.append(heading, tracking, worker, customer, date, statusLabel);
+        card.append(
+            heading,
+            notification,
+            tracking,
+            worker,
+            customer,
+            date,
+            statusLabel
+        );
 
-        if (currentStatus === 'completed') {
-            const review = document.createElement('div');
-            review.className = 'review-message';
-            review.textContent =
-                'Your booking is completed! You can now visit the worker profile and submit your review using this tracking code.';
+        if (safeStatus === 'completed') {
+
+            const review = createElement(
+                'div',
+                'Your booking is completed! Visit the worker profile and submit your review using this tracking code.',
+                'review-message'
+            );
+
             card.appendChild(review);
         }
 
-        if (currentStatus === 'pending') {
-            const message = document.createElement('p');
-            message.textContent =
-                'Your booking is waiting for admin approval.';
-            card.appendChild(message);
-        }
+        const updateInfo = createElement(
+            'p',
+            'Automatically checking for booking updates every 10 seconds.',
+            'auto-update'
+        );
 
-        if (currentStatus === 'approved') {
-            const message = document.createElement('p');
-            message.textContent =
-                'Your booking has been approved. Please coordinate with the worker.';
-            card.appendChild(message);
-        }
-
-        if (currentStatus === 'rejected') {
-            const message = document.createElement('p');
-            message.textContent =
-                'Unfortunately, this booking was rejected.';
-            card.appendChild(message);
-        }
+        card.appendChild(updateInfo);
 
         result.appendChild(card);
 
     } catch (error) {
+
         console.error('Booking tracking error:', error);
-        result.textContent =
-            'Unable to check booking. Please try again.';
+
+        if (initial) {
+            result.textContent =
+                'Unable to check booking. Please try again.';
+        }
+
+    } finally {
+
+        checking = false;
+
+        if (initial) {
+            checkButton.disabled = false;
+            checkButton.textContent = 'Check Status';
+        }
+    }
+}
+
+form.addEventListener('submit', async function(event) {
+
+    event.preventDefault();
+
+    currentCode = document.getElementById('trackingCode')
+        .value.trim();
+
+    if (!currentCode) return;
+
+    clearInterval(pollTimer);
+
+    previousStatus = null;
+
+    await checkBooking(true);
+
+    if (previousStatus !== null) {
+
+        pollTimer = setInterval(() => {
+            checkBooking(false);
+        }, 10000);
     }
 });
+
 </script>
 
 </body>

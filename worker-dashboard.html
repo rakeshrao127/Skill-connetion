@@ -1,10 +1,11 @@
- 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Worker Portal | Skill Connection</title>
+<title>Worker Dashboard | Skill Connection</title>
+
 <style>
 * {
     margin: 0;
@@ -12,69 +13,612 @@
     box-sizing: border-box;
     font-family: Arial, sans-serif;
 }
+
 body {
     background: #f4f7fb;
     color: #17243a;
     min-height: 100vh;
 }
+
 header {
     background: #17243a;
     color: white;
-    padding: 20px 7%;
+    padding: 18px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
+
 header a {
     color: white;
     text-decoration: none;
 }
+
 main {
-    max-width: 650px;
-    margin: 90px auto;
-    padding: 20px;
-    text-align: center;
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 15px;
 }
+
 .card {
     background: white;
-    padding: 40px 25px;
-    border-radius: 14px;
+    padding: 25px;
+    border-radius: 12px;
     box-shadow: 0 3px 15px #00000010;
+    margin-bottom: 20px;
 }
-h1 {
-    margin-bottom: 18px;
+
+.login-card {
+    max-width: 450px;
+    margin: 60px auto;
 }
+
+h1, h2 {
+    margin-bottom: 15px;
+}
+
 p {
     color: #64748b;
-    line-height: 1.7;
-    margin-bottom: 22px;
+    line-height: 1.6;
+    margin-bottom: 15px;
 }
-a.button {
-    display: inline-block;
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 12px 17px;
     background: #2563eb;
     color: white;
-    padding: 12px 22px;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 4px;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.secondary {
+    background: #64748b;
+}
+
+.accept {
+    background: #15803d;
+}
+
+.reject {
+    background: #dc2626;
+}
+
+.complete {
+    background: #7c3aed;
+}
+
+.message {
+    padding: 12px;
     border-radius: 7px;
-    text-decoration: none;
+    background: #eff6ff;
+    color: #1d4ed8;
+    margin: 12px 0;
+    display: none;
+    overflow-wrap: anywhere;
+}
+
+.error {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.success {
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.booking {
+    border: 1px solid #e2e8f0;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.booking p {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #e2e8f0;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.pending { background: #fef3c7; color: #92400e; }
+.approved { background: #dcfce7; color: #166534; }
+.rejected { background: #fee2e2; color: #991b1b; }
+.completed { background: #ede9fe; color: #5b21b6; }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.stat {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 10px #00000008;
+}
+
+.stat strong {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.stat span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    header { padding: 16px 5%; }
+    main { margin: 20px auto; }
+    .stats { grid-template-columns: 1fr; }
+    .card { padding: 20px; }
 }
 </style>
 </head>
+
 <body>
+
 <header>
     <h2>Skill Connection</h2>
     <a href="index.html">Home</a>
 </header>
 
 <main>
-    <div class="card">
-        <h1>Worker Portal</h1>
-        <p>
-            Our worker dashboard is currently being prepared.
-            Worker login and booking management will be available
-            after our secure login system is launched.
-        </p>
-        <a class="button" href="index.html">Back to Home</a>
-    </div>
+
+    <!-- LOGIN -->
+    <section id="loginSection" class="card login-card">
+        <h1>Worker Login</h1>
+        <p>Login using the mobile number registered with your approved worker profile.</p>
+
+        <label for="phone">Registered mobile number</label>
+        <input
+            id="phone"
+            type="tel"
+            placeholder="Enter 10-digit mobile number"
+            maxlength="13"
+            autocomplete="tel"
+        >
+
+        <button id="sendOtpBtn" onclick="sendOTP()">
+            Send OTP
+        </button>
+
+        <div id="otpSection" class="hidden">
+            <label for="otp">Enter OTP</label>
+            <input
+                id="otp"
+                type="text"
+                placeholder="Enter verification code"
+                inputmode="numeric"
+                maxlength="10"
+                autocomplete="one-time-code"
+            >
+            <button id="verifyBtn" onclick="verifyOTP()">
+                Verify and Login
+            </button>
+        </div>
+
+        <div id="loginMessage" class="message"></div>
+    </section>
+
+
+    <!-- DASHBOARD -->
+    <section id="dashboardSection" class="hidden">
+
+        <div class="card">
+            <button class="secondary" style="float:right" onclick="logout()">
+                Logout
+            </button>
+
+            <h1>Worker Dashboard</h1>
+            <h2 id="workerName">Welcome</h2>
+            <p id="workerDetails"></p>
+            <div style="clear:both"></div>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <strong id="totalCount">0</strong>
+                <span>Total Bookings</span>
+            </div>
+
+            <div class="stat">
+                <strong id="pendingCount">0</strong>
+                <span>Pending</span>
+            </div>
+
+            <div class="stat">
+                <strong id="completedCount">0</strong>
+                <span>Completed</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>My Bookings</h2>
+
+            <div id="bookingMessage" class="message"></div>
+
+            <div id="bookingList">
+                <p>Loading bookings...</p>
+            </div>
+        </div>
+
+    </section>
+
 </main>
+
+<script type="module">
+import { supabase } from './supabase.js';
+
+let currentWorker = null;
+let currentPhone = '';
+
+const loginSection = document.getElementById('loginSection');
+const dashboardSection = document.getElementById('dashboardSection');
+
+function showMessage(id, message, type = '') {
+    const element = document.getElementById(id);
+    element.textContent = message;
+    element.className = 'message ' + type;
+    element.style.display = 'block';
+}
+
+function hideMessage(id) {
+    document.getElementById(id).style.display = 'none';
+}
+
+function setLoading(buttonId, loading, text) {
+    const button = document.getElementById(buttonId);
+    button.disabled = loading;
+    button.textContent = loading ? 'Please wait...' : text;
+}
+
+function formatPhone(value) {
+    let phone = value.replace(/\s/g, '');
+
+    if (/^\d{10}$/.test(phone)) {
+        return '+91' + phone;
+    }
+
+    if (/^\+91\d{10}$/.test(phone)) {
+        return phone;
+    }
+
+    return null;
+}
+
+window.sendOTP = async function() {
+    hideMessage('loginMessage');
+
+    const phone = formatPhone(
+        document.getElementById('phone').value
+    );
+
+    if (!phone) {
+        showMessage(
+            'loginMessage',
+            'Enter a valid 10-digit Indian mobile number.',
+            'error'
+        );
+        return;
+    }
+
+    currentPhone = phone;
+
+    setLoading('sendOtpBtn', true, 'Send OTP');
+
+    try {
+        const { error } = await supabase.auth.signInWithOtp({
+            phone: currentPhone
+        });
+
+        if (error) throw error;
+
+        document.getElementById('otpSection').classList.remove('hidden');
+
+        showMessage(
+            'loginMessage',
+            'OTP request sent. Check your phone.',
+            'success'
+        );
+
+    } catch (error) {
+        showMessage('loginMessage', error.message, 'error');
+    } finally {
+        setLoading('sendOtpBtn', false, 'Send OTP');
+    }
+};
+
+
+window.verifyOTP = async function() {
+    hideMessage('loginMessage');
+
+    const token = document.getElementById('otp').value.trim();
+
+    if (!token) {
+        showMessage('loginMessage', 'Enter the OTP.', 'error');
+        return;
+    }
+
+    setLoading('verifyBtn', true, 'Verify and Login');
+
+    try {
+        const { error } = await supabase.auth.verifyOtp({
+            phone: currentPhone,
+            token: token,
+            type: 'sms'
+        });
+
+        if (error) throw error;
+
+        await loadWorkerDashboard();
+
+    } catch (error) {
+        showMessage('loginMessage', error.message, 'error');
+    } finally {
+        setLoading('verifyBtn', false, 'Verify and Login');
+    }
+};
+
+
+async function loadWorkerDashboard() {
+    showMessage('loginMessage', 'Checking your worker profile...');
+
+    const { data, error } = await supabase.rpc(
+        'claim_my_worker_account'
+    );
+
+    if (error) {
+        throw error;
+    }
+
+    if (!data || data.length !== 1) {
+        throw new Error(
+            'No approved worker profile was found for this mobile number.'
+        );
+    }
+
+    currentWorker = data[0];
+
+    loginSection.classList.add('hidden');
+    dashboardSection.classList.remove('hidden');
+
+    document.getElementById('workerName').textContent =
+        'Welcome, ' + currentWorker.full_name;
+
+    document.getElementById('workerDetails').textContent =
+        currentWorker.skill + ' | ' + currentWorker.location;
+
+    await loadBookings();
+}
+
+
+async function loadBookings() {
+    const list = document.getElementById('bookingList');
+    list.innerHTML = '<p>Loading your bookings...</p>';
+
+    const { data, error } = await supabase
+        .from('bookings')
+        .select(`
+            id,
+            worker_name,
+            customer_name,
+            mobile,
+            location,
+            description,
+            status,
+            created_at,
+            worker_id
+        `)
+        .eq('worker_id', currentWorker.worker_id)
+        .order('created_at', { ascending: false });
+
+    if (error) {
+        list.textContent = error.message;
+        return;
+    }
+
+    const bookings = data || [];
+
+    document.getElementById('totalCount').textContent =
+        bookings.length;
+
+    document.getElementById('pendingCount').textContent =
+        bookings.filter(b => b.status === 'pending').length;
+
+    document.getElementById('completedCount').textContent =
+        bookings.filter(b => b.status === 'completed').length;
+
+    if (bookings.length === 0) {
+        list.innerHTML = '<p>You have no bookings yet.</p>';
+        return;
+    }
+
+    list.innerHTML = '';
+
+    bookings.forEach(booking => {
+        const card = document.createElement('div');
+        card.className = 'booking';
+
+        const status = String(booking.status || 'pending').toLowerCase();
+
+        const date = booking.created_at
+            ? new Date(booking.created_at).toLocaleString('en-IN')
+            : 'Not available';
+
+        card.innerHTML = `
+            <h3>Booking #${Number(booking.id)}</h3>
+            <p><strong>Customer:</strong> ${escapeHTML(booking.customer_name)}</p>
+            <p><strong>Mobile:</strong> ${escapeHTML(booking.mobile)}</p>
+            <p><strong>Location:</strong> ${escapeHTML(booking.location)}</p>
+            <p><strong>Work:</strong> ${escapeHTML(booking.description)}</p>
+            <p><strong>Date:</strong> ${escapeHTML(date)}</p>
+            <p><strong>Status:</strong>
+                <span class="status ${escapeHTML(status)}">
+                    ${escapeHTML(status)}
+                </span>
+            </p>
+            <div class="bookingActions"></div>
+        `;
+
+        const actions = card.querySelector('.bookingActions');
+
+        if (status === 'pending') {
+            addButton(actions, 'Accept', 'accept', () =>
+                updateBooking(booking.id, 'approved')
+            );
+
+            addButton(actions, 'Reject', 'reject', () =>
+                updateBooking(booking.id, 'rejected')
+            );
+        }
+
+        if (status === 'approved') {
+            addButton(actions, 'Mark Completed', 'complete', () =>
+                updateBooking(booking.id, 'completed')
+            );
+        }
+
+        list.appendChild(card);
+    });
+}
+
+
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[char]);
+}
+
+
+function addButton(parent, label, className, callback) {
+    const button = document.createElement('button');
+    button.textContent = label;
+    button.className = className;
+    button.addEventListener('click', callback);
+    parent.appendChild(button);
+}
+
+
+async function updateBooking(id, newStatus) {
+    hideMessage('bookingMessage');
+
+    const allowed = ['approved', 'rejected', 'completed'];
+
+    if (!allowed.includes(newStatus)) return;
+
+    if (!confirm('Change this booking status to ' + newStatus + '?')) {
+        return;
+    }
+
+    try {
+        const { data, error } = await supabase
+            .from('bookings')
+            .update({ status: newStatus })
+            .eq('id', id)
+            .eq('worker_id', currentWorker.worker_id)
+            .select('id')
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (!data) {
+            throw new Error('Booking was not updated. Check your permissions.');
+        }
+
+        showMessage(
+            'bookingMessage',
+            'Booking status updated successfully.',
+            'success'
+        );
+
+        await loadBookings();
+
+    } catch (error) {
+        showMessage('bookingMessage', error.message, 'error');
+    }
+}
+
+
+window.logout = async function() {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+        alert(error.message);
+        return;
+    }
+
+    currentWorker = null;
+    currentPhone = '';
+
+    dashboardSection.classList.add('hidden');
+    loginSection.classList.remove('hidden');
+
+    document.getElementById('phone').value = '';
+    document.getElementById('otp').value = '';
+    document.getElementById('otpSection').classList.add('hidden');
+
+    hideMessage('loginMessage');
+};
+
+
+async function checkExistingSession() {
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error) {
+        showMessage('loginMessage', error.message, 'error');
+        return;
+    }
+
+    if (data.session) {
+        try {
+            await loadWorkerDashboard();
+        } catch (error) {
+            showMessage('loginMessage', error.message, 'error');
+        }
+    }
+}
+
+checkExistingSession();
+</script>
+
 </body>
 </html>

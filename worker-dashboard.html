@@ -1,11 +1,10 @@
-
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Worker Dashboard | Skill Connection</title>
-
+<title>Worker Portal | Skill Connection</title>
 <style>
 * {
     margin: 0;
@@ -13,12 +12,11 @@
     box-sizing: border-box;
     font-family: Arial, sans-serif;
 }
-
 body {
     background: #f4f7fb;
     color: #17243a;
+    min-height: 100vh;
 }
-
 header {
     background: #17243a;
     color: white;
@@ -27,298 +25,56 @@ header {
     justify-content: space-between;
     align-items: center;
 }
-
 header a {
     color: white;
     text-decoration: none;
 }
-
 main {
-    max-width: 1000px;
-    margin: 35px auto;
-    padding: 0 20px;
+    max-width: 650px;
+    margin: 90px auto;
+    padding: 20px;
+    text-align: center;
 }
-
-.login, .card, .booking {
+.card {
     background: white;
-    padding: 22px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px #0000000d;
+    padding: 40px 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px #00000010;
 }
-
-.login {
-    max-width: 450px;
-    margin: 35px auto;
+h1 {
+    margin-bottom: 18px;
 }
-
-input {
-    width: 100%;
-    padding: 12px;
-    margin: 15px 0;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+p {
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 22px;
 }
-
-button {
-    padding: 10px 16px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    margin: 8px 5px 0 0;
+a.button {
+    display: inline-block;
     background: #2563eb;
     color: white;
-}
-
-.reject {
-    background: #dc2626;
-}
-
-.complete {
-    background: #15803d;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin: 25px 0;
-}
-
-.card h2 {
-    color: #2563eb;
-    margin-top: 10px;
-}
-
-.booking {
-    margin-bottom: 15px;
-}
-
-.booking p {
-    margin: 9px 0;
-    overflow-wrap: anywhere;
-}
-
-.status {
-    font-weight: bold;
-    color: #d97706;
-}
-
-.hidden {
-    display: none;
-}
-
-@media(max-width: 600px) {
-    .stats {
-        grid-template-columns: 1fr;
-    }
-
-    header {
-        padding: 18px;
-    }
+    padding: 12px 22px;
+    border-radius: 7px;
+    text-decoration: none;
 }
 </style>
 </head>
-
 <body>
-
 <header>
     <h2>Skill Connection</h2>
     <a href="index.html">Home</a>
 </header>
 
-<section class="login" id="loginBox">
-    <h2>Worker Login (Testing)</h2>
-    <p>Enter your Worker ID to test the dashboard.</p>
-    <input type="number" id="workerId" placeholder="Enter Worker ID">
-    <button onclick="loginWorker()">Continue</button>
-    <p id="loginMessage"></p>
-</section>
-
-<main id="dashboard" class="hidden">
-
-    <section>
-        <h1 id="workerName">Worker Dashboard</h1>
-        <p id="workerInfo"></p>
-        <button onclick="logoutWorker()">Logout</button>
-    </section>
-
-    <section class="stats">
-        <div class="card">
-            <p>Total Bookings</p>
-            <h2 id="totalBookings">0</h2>
-        </div>
-
-        <div class="card">
-            <p>Pending Requests</p>
-            <h2 id="pendingBookings">0</h2>
-        </div>
-
-        <div class="card">
-            <p>Completed Jobs</p>
-            <h2 id="completedBookings">0</h2>
-        </div>
-    </section>
-
-    <h2 style="margin-bottom:18px;">My Booking Requests</h2>
-
-    <div id="bookingList">
-        Loading bookings...
+<main>
+    <div class="card">
+        <h1>Worker Portal</h1>
+        <p>
+            Our worker dashboard is currently being prepared.
+            Worker login and booking management will be available
+            after our secure login system is launched.
+        </p>
+        <a class="button" href="index.html">Back to Home</a>
     </div>
-
 </main>
-
-<script type="module">
-import { supabase } from './supabase.js';
-
-let currentWorkerId = null;
-
-window.loginWorker = async function() {
-    const id = Number(document.getElementById('workerId').value);
-    const message = document.getElementById('loginMessage');
-
-    if (!Number.isInteger(id) || id <= 0) {
-        message.textContent = 'Enter a valid Worker ID.';
-        return;
-    }
-
-    message.textContent = 'Checking worker...';
-
-    const { data: worker, error } = await supabase
-        .from('workers')
-        .select('id, full_name, skill, status')
-        .eq('id', id)
-        .eq('status', 'approved')
-        .maybeSingle();
-
-    if (error || !worker) {
-        message.textContent = 'Worker not found or not approved.';
-        return;
-    }
-
-    currentWorkerId = worker.id;
-
-    document.getElementById('loginBox').classList.add('hidden');
-    document.getElementById('dashboard').classList.remove('hidden');
-
-    document.getElementById('workerName').textContent =
-        'Welcome, ' + worker.full_name;
-
-    document.getElementById('workerInfo').textContent =
-        worker.skill + ' | Worker ID: ' + worker.id;
-
-    loadBookings();
-};
-
-async function loadBookings() {
-    const list = document.getElementById('bookingList');
-    list.textContent = 'Loading bookings...';
-
-    const { data, error } = await supabase
-        .from('bookings')
-        .select('*')
-        .eq('worker_id', currentWorkerId)
-        .order('created_at', { ascending: false });
-
-    if (error) {
-        list.textContent = 'Could not load bookings. Database permissions need to be configured.';
-        console.error(error);
-        return;
-    }
-
-    const bookings = data || [];
-
-    document.getElementById('totalBookings').textContent =
-        bookings.length;
-
-    document.getElementById('pendingBookings').textContent =
-        bookings.filter(b => b.status === 'pending').length;
-
-    document.getElementById('completedBookings').textContent =
-        bookings.filter(b => b.status === 'completed').length;
-
-    list.innerHTML = '';
-
-    if (bookings.length === 0) {
-        list.textContent = 'No bookings found.';
-        return;
-    }
-
-    bookings.forEach(booking => {
-        const card = document.createElement('div');
-        card.className = 'booking';
-
-        const title = document.createElement('h3');
-        title.textContent = 'Booking #' + booking.id;
-
-        const customer = document.createElement('p');
-        customer.textContent = 'Customer: ' + booking.customer_name;
-
-        const location = document.createElement('p');
-        location.textContent = 'Location: ' + booking.location;
-
-        const description = document.createElement('p');
-        description.textContent = 'Work: ' + booking.description;
-
-        const status = document.createElement('p');
-        status.className = 'status';
-        status.textContent = 'Status: ' + booking.status;
-
-        card.append(title, customer, location, description, status);
-
-        if (booking.status === 'pending') {
-            const accept = document.createElement('button');
-            accept.textContent = 'Accept';
-            accept.onclick = () => updateStatus(booking.id, 'accepted');
-
-            const reject = document.createElement('button');
-            reject.textContent = 'Reject';
-            reject.className = 'reject';
-            reject.onclick = () => updateStatus(booking.id, 'rejected');
-
-            card.append(accept, reject);
-        }
-
-        if (booking.status === 'accepted') {
-            const complete = document.createElement('button');
-            complete.textContent = 'Mark Completed';
-            complete.className = 'complete';
-            complete.onclick = () => updateStatus(booking.id, 'completed');
-
-            card.append(complete);
-        }
-
-        list.appendChild(card);
-    });
-}
-
-async function updateStatus(bookingId, newStatus) {
-    const confirmed = confirm('Change booking status to ' + newStatus + '?');
-    if (!confirmed) return;
-
-    const { error } = await supabase
-        .from('bookings')
-        .update({ status: newStatus })
-        .eq('id', bookingId)
-        .eq('worker_id', currentWorkerId);
-
-    if (error) {
-        alert('Could not update booking. Permissions may need configuration.');
-        console.error(error);
-        return;
-    }
-
-    alert('Booking status updated.');
-    loadBookings();
-}
-
-window.logoutWorker = function() {
-    currentWorkerId = null;
-    document.getElementById('dashboard').classList.add('hidden');
-    document.getElementById('loginBox').classList.remove('hidden');
-    document.getElementById('workerId').value = '';
-    document.getElementById('loginMessage').textContent = '';
-};
-</script>
-
 </body>
 </html>

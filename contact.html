@@ -229,7 +229,7 @@ footer p {
 
         <div class="contact-item">
             <strong>Support Hours</strong>
-           <span>Monday – Saturday: 9:00 AM – 6:00 PM</span>
+            <span>Monday – Saturday: 9:00 AM – 6:00 PM</span>
         </div>
     </section>
 
@@ -272,15 +272,12 @@ document.getElementById('contactForm').addEventListener('submit', function(event
     const email = document.getElementById('email').value.trim();
     const message = document.getElementById('message').value.trim();
 
-    // Replace this with your real support email.
     const supportEmail = 'skillconnection26@gmail.com';
 
-    if (supportEmail === 'skillconnection26@gmail.com') {
-        alert('Please configure your support email before using this form.');
-        return;
-    }
+    const subject = encodeURIComponent(
+        'Skill Connection Support Query'
+    );
 
-    const subject = encodeURIComponent('Skill Connection Support Query');
     const body = encodeURIComponent(
         'Name: ' + name +
         '\nEmail: ' + email +
